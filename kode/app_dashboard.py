@@ -200,7 +200,10 @@ def peta_rute(rute, data, judul, kunci="peta"):
     peta_cfg = dict(style=style, center=pusat, zoom=zoom)
     gaya(fig, height=620, title=judul, legend=dict(title="Kendaraan dan urutan kunjungan", bgcolor="rgba(255,255,255,0.9)",
                                                                     x=0.01, y=0.99, xanchor="left", yanchor="top"))
-    fig.update_layout(map=peta_cfg) if baru else fig.update_layout(mapbox=peta_cfg)
+    if baru:
+        fig.update_layout(map=peta_cfg)
+    else:
+        fig.update_layout(mapbox=peta_cfg)
     st.plotly_chart(fig, key=f"{kunci}_fig", **W)
     if pakai_jalan:
         catatan(f"Rute mengikuti jalan OpenStreetMap, total ±{angka(km_jalan, 1)} km lewat jalan. Ini hanya gambaran: biaya dan Z "
@@ -488,8 +491,16 @@ kartu([("Z terbaik", angka(terbaik["Z"]), NAMA.get(terbaik["algoritma"]), wt),
        ("Kendaraan", f"{int(terbaik['kendaraan'])}", "unit dipakai", wt),
        ("Kepuasan pelanggan", f"{angka(terbaik['kepuasan'], 1)}%", "rata-rata F(A)", wt)])
 
-tab = st.tabs(["Perbandingan", "Peta rute", "Konvergensi", "Rute dan jadwal", "Kendala", "Unduh data"])
+tab = st.tabs(["Peta rute", "Perbandingan", "Konvergensi", "Rute dan jadwal", "Kendala", "Unduh data"])
 with tab[0]:
+    pilih = st.radio("Algoritma", urut_alg(df.algoritma.unique()), format_func=lambda a: NAMA.get(a, a), horizontal=True,
+                     label_visibility="collapsed")
+    baris = df[df.algoritma == pilih].sort_values("Z").iloc[0]
+    rute = parse_rute(baris["rute"])
+    sol = vc.evaluasi(rute, data)
+    peta_rute(rute, data, f"{NAMA.get(pilih, pilih)}: {sol['n']} kendaraan, {angka(sol['jarak'], 1)} km (matriks paper), "
+                          f"{angka(sol['biaya'])} CNY", kunci="peta2")
+with tab[1]:
     tampil_tabel(R)
     a, b = st.columns(2)
     best_per = df.loc[df.groupby("algoritma")["Z"].idxmin()].set_index("algoritma").loc[urut_alg(df.algoritma.unique())]
@@ -504,14 +515,6 @@ with tab[0]:
     if (df.groupby("algoritma").size() > 1).any():
         with b:
             st.plotly_chart(plot_sebaran(df[df.algoritma != "G0"], "Nilai Z per ulangan"), key="sebaran2", **W)
-with tab[1]:
-    pilih = st.radio("Algoritma", urut_alg(df.algoritma.unique()), format_func=lambda a: NAMA.get(a, a), horizontal=True,
-                     label_visibility="collapsed")
-    baris = df[df.algoritma == pilih].sort_values("Z").iloc[0]
-    rute = parse_rute(baris["rute"])
-    sol = vc.evaluasi(rute, data)
-    peta_rute(rute, data, f"{NAMA.get(pilih, pilih)}: {sol['n']} kendaraan, {angka(sol['jarak'], 1)} km (matriks paper), "
-                          f"{angka(sol['biaya'])} CNY", kunci="peta2")
 with tab[2]:
     series = {a: [r["_rw"] for r in hasil if r["algoritma"] == a] for a in df.algoritma.unique() if a != "G0"}
     if series:
