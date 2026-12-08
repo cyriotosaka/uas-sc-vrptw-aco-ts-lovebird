@@ -9,3 +9,6 @@ venv/
 Thumbs.db
 public/
 .vercel/
+
+.vercel
+.env*

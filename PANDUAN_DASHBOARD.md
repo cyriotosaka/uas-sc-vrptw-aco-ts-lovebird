@@ -61,4 +61,30 @@ Sidebar "Status algoritma" menunjukkan apa yang masih kurang: ⏳ file belum dib
 ## 4. Untuk Hafidz (bagian 4.6: analisis rute dan dashboard)
 - Screenshot untuk laporan ada di `docs/screenshots/`. Ambil ulang setelah TS dan LB masuk.
 - Tab "Peta rute terbaik" bisa dipakai untuk membandingkan rute ACO/TS/LB: jumlah kendaraan, jarak, dan pelanggan yang dilayani di luar jendela.
-- Kalau mau deploy versi web seperti UTS (Vercel + stlite), tambahkan semua file `.py` di `kode/` dan folder `hasil/` ke daftar `files` di `index.html`. Versi browser jauh lebih lambat, jadi pakai skenario S2 untuk demo.
+
+## 5. Versi web (Vercel)
+
+**URL:** https://uas-sc-vrptw-dashboard.vercel.app
+
+- Python dijalankan di browser lewat [stlite](https://github.com/whitphx/stlite), jadi tidak ada server.
+- Pemuatan pertama ±40 detik. Mode "Jalankan optimasi" jauh lebih lambat daripada lokal, jadi pakai S2a/S2b atau 1–2 ulangan untuk demo.
+
+**Alur deploy:**
+
+```
+git push ke main  →  Vercel menjalankan `node deploy_vercel/build.mjs`  →  folder public/ dipublikasikan
+```
+
+- `deploy_vercel/build.mjs` menyalin **semua** `kode/*.py`, `Data_Paper_Sun2022.xlsx`, dan `kode/hasil/hasil_*.xlsx` + `riwayat_*.pkl` ke `public/`, lalu menulis `manifest.json`.
+- `deploy_vercel/index.html` membaca `manifest.json` dan menjalankan `app_dashboard.py` di browser.
+- Akibatnya, `ts.py`, `lovebird.py`, `hasil_TS.xlsx`, dan `hasil_LB.xlsx` **otomatis ikut** ke situs setelah di-push. Konfigurasi deploy tidak perlu diubah.
+- Modul yang di-import dashboard hanya boleh memakai `numpy`, `pandas`, `openpyxl`, `plotly`, dan library standar Python. Jangan import `multiprocessing` atau `matplotlib` di `ts.py`/`lovebird.py`; taruh di script terpisah.
+
+**Uji build sebelum push (opsional):**
+
+```powershell
+node deploy_vercel/build.mjs          # membuat public/
+cd public; python -m http.server 8000 # buka http://localhost:8000
+```
+
+**Deploy manual** (kalau auto-deploy belum aktif): `npx vercel deploy --prod` dari folder repo (perlu login Vercel akun Okky).

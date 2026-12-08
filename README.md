@@ -8,7 +8,9 @@ Perbandingan tiga metaheuristik untuk optimasi rute distribusi produk pertanian 
 | Alfan Ghofari Prasanna Firmansyah | 5026231208 | **Tabu Search (TS)** | Perbandingan 5 algoritma: uji Friedman dan Wilcoxon, peringkat, boxplot |
 | Muhammad Ikhwanul Hafidz | 5026231192 | **Lovebird Algorithm (LB)** | Dashboard Streamlit dan analisis/perbandingan peta rute |
 
-> 🖥️ **Dashboard:** `cd kode && streamlit run app_dashboard.py`. Panduan lengkap ada di [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md).
+> 🌐 **Dashboard online:** https://uas-sc-vrptw-dashboard.vercel.app (Python berjalan di browser; pemuatan pertama ±40 detik)
+>
+> 🖥️ **Dashboard lokal:** `cd kode && streamlit run app_dashboard.py`. Panduan lengkap ada di [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md).
 
 ---
 
