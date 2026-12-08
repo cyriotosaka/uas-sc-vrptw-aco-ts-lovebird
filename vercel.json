@@ -4,5 +4,9 @@
   "installCommand": "echo \"tidak perlu install\"",
   "buildCommand": "node deploy_vercel/build.mjs",
   "outputDirectory": "public",
-  "git": { "deploymentEnabled": { "main": true } }
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  }
 }

@@ -85,16 +85,10 @@ Sidebar "Status algoritma" menunjukkan apa yang masih kurang: ⏳ file belum dib
 - Python dijalankan di browser lewat [stlite](https://github.com/whitphx/stlite), jadi tidak ada server.
 - Pemuatan pertama ±40 detik. Mode "Simulasi langsung" jauh lebih lambat daripada lokal, jadi pakai S2a/S2b atau 1–2 ulangan untuk demo.
 
-**Alur deploy:**
+**Alur deploy:** otomatis lewat GitHub Actions (`.github/workflows/deploy-dashboard.yml`) setiap ada push/merge ke `main`, setelah `kode/cek_deploy.py` lolos. Detailnya ada di [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md).
 
-```
-git push ke main  →  Vercel menjalankan `node deploy_vercel/build.mjs`  →  folder public/ dipublikasikan
-```
-
-- `deploy_vercel/build.mjs` menyalin **semua** `kode/*.py`, `Data_Paper_Sun2022.xlsx`, dan `kode/hasil/hasil_*.xlsx` + `riwayat_*.pkl` ke `public/`, lalu menulis `manifest.json`.
-- `deploy_vercel/index.html` membaca `manifest.json` dan menjalankan `app_dashboard.py` di browser.
-- Akibatnya, `ts.py`, `lovebird.py`, `hasil_TS.xlsx`, dan `hasil_LB.xlsx` **otomatis ikut** ke situs setelah di-push. Konfigurasi deploy tidak perlu diubah.
-- Modul yang di-import dashboard hanya boleh memakai `numpy`, `pandas`, `openpyxl`, `plotly`, dan library standar Python. Jangan import `multiprocessing` atau `matplotlib` di `ts.py`/`lovebird.py`; taruh di script terpisah.
+- `deploy_vercel/build.mjs` menyalin **semua** `kode/*.py`, `Data_Paper_Sun2022.xlsx`, `jalan_osm.json`, dan `kode/hasil/hasil_*.xlsx` + `riwayat_*.pkl` ke `public/`.
+- Akibatnya, `ts.py`, `lovebird.py`, dan hasilnya otomatis ikut ke website. Konfigurasi deploy tidak perlu diubah.
 
 **Uji build sebelum push (opsional):**
 
@@ -103,4 +97,4 @@ node deploy_vercel/build.mjs          # membuat public/
 cd public; python -m http.server 8000 # buka http://localhost:8000
 ```
 
-**Deploy manual** (kalau auto-deploy belum aktif): `npx vercel deploy --prod` dari folder repo (perlu login Vercel akun Okky).
+**Deploy ulang manual:** tab Actions → **Cek dan deploy dashboard** → **Run workflow**.

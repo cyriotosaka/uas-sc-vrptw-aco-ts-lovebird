@@ -10,6 +10,8 @@ Perbandingan tiga metaheuristik untuk optimasi rute distribusi produk pertanian 
 
 > 🌐 **Dashboard online:** https://uas-sc-vrptw-dashboard.vercel.app (Python berjalan di browser; pemuatan pertama ±40 detik)
 >
+> 🤝 **Alfan dan Hafidz, mulai dari sini:** [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md) (setup, cara push, auto-deploy, solusi error)
+>
 > 🖥️ **Dashboard lokal:** `cd kode && streamlit run app_dashboard.py`. Panduan lengkap ada di [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md).
 
 ---
@@ -122,7 +124,9 @@ python analisis_okky.py                      # tabel dan gambar ACO
 
 `jalankan_eksperimen.py` memakai `multiprocessing.Pool(15)`. Ubah angkanya sesuai jumlah core laptopmu.
 
-## Alur kerja Git yang disarankan
+## Alur kerja Git
+
+Langkah lengkap ada di [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md). Ringkasnya:
 1. `git pull` sebelum mulai kerja.
 2. Kerjakan di branch sendiri: `git checkout -b alfan-ts` atau `git checkout -b hafidz-lovebird`.
 3. Commit kode dan `kode/hasil/hasil_<ALG>.xlsx`, push, lalu buat Pull Request ke `main`.
