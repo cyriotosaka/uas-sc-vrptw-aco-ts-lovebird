@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo \"tidak perlu install\"",
+  "buildCommand": "node deploy_vercel/build.mjs",
+  "outputDirectory": "public",
+  "git": { "deploymentEnabled": { "main": true } }
+}

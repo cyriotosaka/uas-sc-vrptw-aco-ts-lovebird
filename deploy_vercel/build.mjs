@@ -1,0 +1,25 @@
+// Menyiapkan folder public/ untuk Vercel: index.html + semua file yang dibutuhkan dashboard.
+// Dijalankan otomatis oleh Vercel (vercel.json -> buildCommand). Lokal: node deploy_vercel/build.mjs
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const KODE = join(ROOT, "kode");
+const OUT = join(ROOT, "public");
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(join(OUT, "app", "hasil"), { recursive: true });
+
+const files = [];
+const salin = (rel) => { cpSync(join(KODE, rel), join(OUT, "app", rel)); files.push(rel); };
+
+// semua modul Python di kode/ (ts.py dan lovebird.py otomatis ikut begitu dibuat)
+for (const f of readdirSync(KODE)) if (f.endsWith(".py")) salin(f);
+salin("Data_Paper_Sun2022.xlsx");
+// hasil eksperimen untuk mode "Hasil eksperimen"
+const H = join(KODE, "hasil");
+if (existsSync(H)) for (const f of readdirSync(H)) if (/^(hasil|riwayat)_.+\.(xlsx|pkl)$/.test(f)) salin(`hasil/${f}`);
+
+cpSync(join(ROOT, "deploy_vercel", "index.html"), join(OUT, "index.html"));
+writeFileSync(join(OUT, "manifest.json"), JSON.stringify({ dibuat: new Date().toISOString(), files }, null, 1));
+console.log(`public/ siap: ${files.length} file`);
