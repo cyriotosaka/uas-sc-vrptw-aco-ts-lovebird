@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dashboard UAS VRPTW — ACO · Tabu Search · Lovebird</title>
+  <title>Rute Distribusi R-FAPDC · UAS Soft Computing</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.9.2/build/stlite.css" />
   <style>
-    body { margin: 0; font-family: "Source Sans Pro", system-ui, sans-serif; background: #fff; }
-    #muat { max-width: 640px; margin: 18vh auto; padding: 0 16px; text-align: center; color: #31333f; }
-    #muat .spin { width: 42px; height: 42px; margin: 0 auto 18px; border: 4px solid #e6e9ef; border-top-color: #257de0; border-radius: 50%; animation: p 1s linear infinite; }
-    #muat small { color: #808495; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #F5FAF8; }
+    #muat { max-width: 640px; margin: 18vh auto; padding: 0 16px; text-align: center; color: #131B2B; }
+    #muat .spin { width: 42px; height: 42px; margin: 0 auto 18px; border: 4px solid #CFEAE0; border-top-color: #2F4A63; border-radius: 50%; animation: p 1s linear infinite; }
+    #muat small { color: #5B91A3; }
     @keyframes p { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
-  <div id="muat"><div class="spin"></div><h3>Memuat dashboard UAS VRPTW…</h3>
+  <div id="muat"><div class="spin"></div><h3>Memuat dashboard rute distribusi…</h3>
     <p>Python dijalankan langsung di browser (WebAssembly). Pemuatan pertama sekitar 20–60 detik.</p>
     <small id="status">Mengunduh berkas…</small></div>
   <div id="root"></div>
@@ -31,7 +31,10 @@
       }));
       status.textContent = "Menyiapkan Python…";
       document.getElementById("muat").remove();
-      mount({ requirements: ["pandas", "numpy", "openpyxl", "plotly"], entrypoint: "app_dashboard.py", files: isi },
+      mount({ requirements: ["pandas", "numpy", "openpyxl", "plotly"], entrypoint: "app_dashboard.py", files: isi,
+              streamlitConfig: { "theme.base": "light", "theme.primaryColor": "#2F4A63", "theme.backgroundColor": "#F5FAF8",
+                                 "theme.secondaryBackgroundColor": "#E7F4EE", "theme.textColor": "#131B2B",
+                                 "client.toolbarMode": "minimal" } },
             document.getElementById("root"));
     } catch (e) {
       status.textContent = "Gagal memuat: " + e.message;

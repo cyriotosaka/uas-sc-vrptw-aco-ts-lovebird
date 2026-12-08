@@ -16,7 +16,7 @@ Browser akan terbuka di `http://localhost:8501`.
 
 ## 2. Dua mode
 
-### 📊 Hasil eksperimen (untuk laporan dan presentasi)
+### Hasil eksperimen (untuk laporan dan presentasi)
 Mode ini membaca semua `kode/hasil/hasil_*.xlsx` dan `riwayat_*.pkl`, jadi angkanya **sama persis dengan laporan**. Tidak ada yang dihitung ulang.
 
 | Tab | Isi |
@@ -29,19 +29,25 @@ Mode ini membaca semua `kode/hasil/hasil_*.xlsx` dan `riwayat_*.pkl`, jadi angka
 | Unduh | Excel ringkasan semua skenario dan semua ulangan |
 
 - Z\* dihitung otomatis sebagai Z terkecil dari **semua** algoritma. Kalau TS/LB menemukan Z lebih kecil, semua tabel ikut menyesuaikan.
-- Sakelar "Tampilkan varian ACO" menampilkan ACO-AS dan ACO-ACS (bahan pembahasan Okky).
+- Sakelar "Tampilkan varian ACO" (di sidebar, bagian Opsi) menampilkan ACO-AS dan ACO-ACS (bahan pembahasan Okky).
 
 ![Ringkasan](docs/screenshots/01_hasil_ringkasan.png)
 ![Konvergensi](docs/screenshots/03_hasil_konvergensi.png)
 ![Peta rute jalan asli](docs/screenshots/08_peta_jalan_asli.png)
 
-### ▶️ Jalankan optimasi (demo langsung)
+### Simulasi langsung (demo)
 - Mode ini menjalankan algoritma secara langsung dengan kerangka UAS: pilih skenario, algoritma, jumlah ulangan, dan seed awal.
 - Parameter ACO bisa diubah dari panel "Parameter ACO", misalnya untuk menunjukkan efek q0 di S3.
 - Data bisa diganti dengan mengunggah Excel berformat `Data_Paper_Sun2022.xlsx`.
 - Hasilnya hanya untuk demo. **Angka laporan tetap dari mode "Hasil eksperimen"** (30 ulangan, dijalankan di satu laptop).
 
-![Jalankan optimasi](docs/screenshots/06_jalankan_perbandingan.png)
+![Simulasi langsung](docs/screenshots/06_jalankan_perbandingan.png)
+
+### Tampilan dan warna
+- Antarmuka memakai palet [colorhunt 131b2b-2f4a63-5b91a3-cfeae0](https://colorhunt.co/palette/131b2b2f4a635b91a3cfeae0): navy `#131B2B` (header, sidebar), slate `#2F4A63`, teal `#5B91A3` (aksen), dan mint `#CFEAE0`.
+- Warna grafik tetap per algoritma: ACO `#1A8DB3`, TS `#D9653B`, LB `#5864B5`, GA0 `#B98A10`, dan Greedy abu-abu.
+  - Warna ini turunan palet yang saturasinya dinaikkan, supaya garis dan titik tetap bisa dibedakan, termasuk oleh pembaca buta warna (sudah dicek dengan validator palet).
+- Tema Streamlit ada di `kode/.streamlit/config.toml`. Gaya tambahan (CSS) ada di awal `app_dashboard.py`.
 
 ## 3. Agar TS dan Lovebird muncul di dashboard (Alfan dan Hafidz)
 
@@ -51,7 +57,7 @@ Dashboard **tidak perlu diedit**. Algoritma didaftarkan otomatis oleh `kode/daft
 2. Ganti nama fungsinya menjadi **`run_ts`** atau **`run_lb`**, dan label `"XXX"` menjadi `"TS"` atau `"LB"`.
 3. Isi `PARAM_TERPILIH = dict(...)` dengan parameter hasil penyetelan.
 4. Cek: `python -c "import daftar_algoritma as d; print(list(d.ALGORITMA), d.BELUM_ADA)"`. TS/LB harus muncul di daftar pertama.
-   - Mode "Jalankan optimasi" langsung bisa memakai algoritmamu.
+   - Mode "Simulasi langsung" bisa memakai algoritmamu.
 5. Jalankan `python jalankan_eksperimen.py TS` (atau `LB`). File `hasil/hasil_TS.xlsx` dan `riwayat_TS.pkl` terbentuk.
    - Mode "Hasil eksperimen" otomatis menampilkan algoritmamu di semua tab, dengan warna tetap (TS hijau, LB kuning).
 6. Commit `ts.py`/`lovebird.py` dan file hasilnya, lalu push.
@@ -77,7 +83,7 @@ Sidebar "Status algoritma" menunjukkan apa yang masih kurang: ⏳ file belum dib
 **URL:** https://uas-sc-vrptw-dashboard.vercel.app
 
 - Python dijalankan di browser lewat [stlite](https://github.com/whitphx/stlite), jadi tidak ada server.
-- Pemuatan pertama ±40 detik. Mode "Jalankan optimasi" jauh lebih lambat daripada lokal, jadi pakai S2a/S2b atau 1–2 ulangan untuk demo.
+- Pemuatan pertama ±40 detik. Mode "Simulasi langsung" jauh lebih lambat daripada lokal, jadi pakai S2a/S2b atau 1–2 ulangan untuk demo.
 
 **Alur deploy:**
 
