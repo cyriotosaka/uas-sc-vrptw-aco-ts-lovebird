@@ -1,0 +1,48 @@
+{
+  "konfigurasi": {
+    "dataset": "/run/media/alfan_ghofari/Data/BARU/KULIAH/7/SC/cila/UTS SC/eksperimen_tabu_search/data/Data_Paper_Sun2022.xlsx",
+    "sha256": "f950a85b5f97ef56d22f3ecdc6df46e6496bead44eb9c4c8c1c0e70bda92fe5e",
+    "algoritma": "Tabu Search",
+    "solusi_awal": "Rute awal paper Tabel 10",
+    "skenario": "S1",
+    "ulangan": 30,
+    "anggaran": 40200,
+    "tenure": 7,
+    "seed": 2026,
+    "penalti_per_kunjungan": 0.0,
+    "batas_toleransi": "E <= tiba <= L",
+    "hitungan_evaluasi": "1 solusi awal + setiap kandidat, termasuk tabu/cache; audit akhir dikecualikan",
+    "tenure_acak": "5 sampai 9",
+    "fungsi_objektif": "C1 + C2 + C3 + (1 - F) + 0 * N_luar",
+    "time_windows": "lunak"
+  },
+  "Z_awal": 1228.6289743589743,
+  "Z_terbaik": 1004.0689743589744,
+  "seed_terbaik": 2026,
+  "rute": [
+    [
+      1,
+      2,
+      8
+    ],
+    [
+      3,
+      6,
+      9
+    ],
+    [
+      5,
+      4,
+      7
+    ],
+    [
+      10
+    ],
+    [
+      13,
+      12,
+      11
+    ]
+  ],
+  "pengurangan_Z_persen": 18.277283434338834
+}
