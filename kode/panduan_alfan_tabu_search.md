@@ -1,14 +1,16 @@
 # Tabu Search Alfan — kerangka eksperimen bersama
 
-Implementasi aktif untuk perbandingan UAS adalah `algoritma_alfan_tabu_search.py`, bukan eksperimen TS mandiri yang kini disimpan dengan penanda `arsip` di direktori bersama. File, hasil ACO, serta komponen bersama milik Okky tidak diubah.
+Implementasi aktif untuk perbandingan UAS adalah `algoritma_alfan_tabu_search.py`, menggunakan evaluator dan dekode split bersama. File, hasil ACO, serta komponen bersama milik Okky tidak diubah.
 
 ## Penataan file
 
-Tidak ada lagi subfolder khusus TS milik Alfan. Semua kode/notebook/dokumentasi berada di direktori bersama `kode`, hasil di `kode/hasil`, grafik di `kode/hasil/gambar`, dan pengujian di `kode/tests`. File milik Alfan dibedakan dengan akhiran `_alfan_tabu_search`; implementasi lama juga memiliki penanda `arsip`. Pemetaan lengkap tersedia di `manifest_penataan_alfan_tabu_search.json`.
+Tidak ada subfolder khusus TS milik Alfan. Kode dan dokumentasi berada di direktori bersama `kode`, hasil di `kode/hasil`, dan pengujian di `kode/tests`. File milik Alfan dibedakan dengan akhiran `_alfan_tabu_search`.
+
+File utama: `algoritma_alfan_tabu_search.py`, `jalankan_alfan_tabu_search.py`, `tuning_alfan_tabu_search.py`, dan `tests/test_alfan_tabu_search.py`. Dataset yang digunakan adalah `Data_Paper_Sun2022.xlsx` milik kerangka bersama; tidak diperlukan salinan dataset khusus TS.
 
 Pengecualian kompatibilitas: `ts.py` hanya penghubung registry; `hasil_TS.xlsx` dan `riwayat_TS.pkl` mempertahankan nama yang diperlukan runner/dashboard Okky. `jalankan_alfan_tabu_search.py` menjalankan runner bersama khusus TS lalu membuat salinan identik `hasil_alfan_tabu_search.xlsx` dan `riwayat_alfan_tabu_search.pkl`. Jika menjalankan runner bersama secara langsung, salinan Alfan tidak otomatis diperbarui; gunakan script Alfan agar tetap sinkron. Tuning langsung menghasilkan `tuning_alfan_tabu_search.xlsx`.
 
-Folder lama dihapus setelah seluruh file berhasil dipindahkan dan diverifikasi checksum-nya. Arsip historis Excel/JSON tetap mempertahankan metadata saat eksperimen dahulu dijalankan, termasuk path lama; ini bukan path operasional terbaru. Gunakan manifest untuk menemukan lokasi file sekarang.
+Kode, notebook, dataset salinan, pengujian, dokumentasi, dan hasil TS mandiri lama telah dihapus dari versi kerja karena tidak diperlukan oleh prosedur aktif. Manifest pemindahan lama juga dihapus. Versi tersebut masih dapat dipulihkan dari riwayat Git pada commit `1d35f0a`; hasil lama tidak boleh dicampur dengan hasil prosedur aktif.
 
 ## Prosedur
 
@@ -58,8 +60,10 @@ Eksperimen utama 120 run selesai menggunakan runner bersama:
 | S2b | 1004.450513 | 2.089772 | 96.67% |
 | S3 | 1004.068974 | 0.000000 | 100% |
 
-Setelah penataan file, sembilan test TS/integrasi dan dua belas test TS mandiri lulus (21 test). Seluruh 52 file non-TS yang dicatat sebelum penataan tetap identik menurut SHA-256. CLI arsip diuji satu run S2a di direktori sementara; setup notebook diuji dari root dan direktori kode. Eksperimen utama 120 run tidak diulang saat penataan; salinan hasil bernama Alfan identik byte dengan hasil standar. Audit 120 baris memeriksa kelengkapan seed, anggaran evaluasi tepat, kecocokan riwayat dengan hasil akhir, dan rumus penalti S3. `git diff` file terlacak tetap kosong: tidak ada file Okky yang diubah.
+Pengujian aktif terdiri dari sembilan test TS/integrasi pada `tests/test_alfan_tabu_search.py`: neighborhood, aspiration, anggaran/evaluator bersama, cache dan pemilihan tuning, reproduksibilitas/S3, validasi parameter, pemindaian parsial, sinkronisasi output, serta registry. Pengujian TS mandiri lama tidak lagi termasuk suite aktif.
+
+Eksperimen utama 120 run tidak diulang saat pembersihan; hasilnya dipertahankan. Audit hasil sebelumnya memeriksa kelengkapan seed, anggaran evaluasi tepat, kecocokan riwayat dengan hasil akhir, dan rumus penalti S3. Salinan hasil bernama Alfan identik byte dengan hasil standar.
 
 ## Interpretasi
 
-Hasil eksperimen TS mandiri tetap disimpan sebagai arsip, tidak dikonversi menjadi hasil prosedur baru. Hasil baru dapat berbeda karena solusi awal, representasi, dekoder, dan batas S3 berubah. Tidak ada klaim optimum global. Waktu TS/ACO belum merupakan perbandingan final sebelum keduanya dijalankan pada perangkat dan kondisi eksekusi yang sama. Uji statistik lintas algoritma/laporan akhir merupakan langkah terpisah setelah seluruh hasil tersedia.
+Hasil prosedur aktif tidak berasal dari konversi hasil TS mandiri lama. Keduanya dapat berbeda karena solusi awal, representasi, dekoder, dan batas S3 berbeda. Tidak ada klaim optimum global. Waktu TS/ACO belum merupakan perbandingan final sebelum keduanya dijalankan pada perangkat dan kondisi eksekusi yang sama. Uji statistik lintas algoritma/laporan akhir merupakan langkah terpisah setelah seluruh hasil tersedia.
