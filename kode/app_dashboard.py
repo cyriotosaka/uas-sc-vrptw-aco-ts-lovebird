@@ -55,23 +55,73 @@ def parse_rute(teks):
     return [[int(x) for x in r.split("-")[1:-1]] for r in str(teks).split(" | ")]
 
 
-def peta_rute(rute, data, judul):
+@st.cache_data
+def muat_jalan():
+    p = DIR / "jalan_osm.json"
+    if not p.exists():
+        return None
+    import json
+    return json.loads(p.read_text(encoding="utf8"))
+
+
+def _jalan_cocok(jalan, data):
+    """Geometri jalan hanya dipakai bila koordinat datanya sama (bukan Excel unggahan lain)."""
+    if jalan is None or len(jalan["koordinat"]) != len(data.lat):
+        return False
+    return all(abs(x - data.lon[i]) < 1e-6 and abs(y - data.lat[i]) < 1e-6 for i, (x, y) in enumerate(jalan["koordinat"]))
+
+
+def peta_rute(rute, data, judul, kunci="peta"):
+    jalan = muat_jalan()
+    ada_jalan = _jalan_cocok(jalan, data)
+    pilihan = ["Jalan asli (OpenStreetMap)", "Garis lurus"] if ada_jalan else ["Garis lurus"]
+    c1, c2 = st.columns([2, 1])
+    gaya = c1.radio("Tampilan rute", pilihan, horizontal=True, key=f"{kunci}_gaya")
+    latar = c2.selectbox("Peta dasar", ["Terang", "Jalan (OSM)", "Gelap"], key=f"{kunci}_latar")
+    style = {"Terang": "carto-positron", "Jalan (OSM)": "open-street-map", "Gelap": "carto-darkmatter"}[latar]
+    pakai_jalan = gaya.startswith("Jalan")
+    baru = hasattr(go, "Scattermap")                      # plotly >= 5.24 (MapLibre, tanpa token)
+    Peta = go.Scattermap if baru else go.Scattermapbox
     fig = go.Figure()
+    km_jalan = 0.0
     for i, r in enumerate(rute):
         t = [0] + r + [0]
-        fig.add_trace(go.Scatter(x=data.lon[t], y=data.lat[t], mode="lines", name=f"K{i + 1}: " + "-".join(map(str, t)),
-                                 line=dict(width=2.5, color=WARNA_RUTE[i % 8]), hoverinfo="name"))
-    fig.add_trace(go.Scatter(x=data.lon[1:], y=data.lat[1:], mode="markers+text", text=[str(i) for i in range(1, data.n_pel + 1)],
-                             textposition="top right", name="Pelanggan", showlegend=False,
-                             marker=dict(size=11, color="white", line=dict(width=1.5, color="#191919")),
-                             customdata=np.stack([data.q[1:], data.e[1:], data.l[1:]], axis=1),
-                             hovertemplate="Pelanggan %{text}<br>Permintaan %{customdata[0]:.2f} t"
-                                           "<br>Jendela %{customdata[1]:.1f}–%{customdata[2]:.1f} jam<extra></extra>"))
-    fig.add_trace(go.Scatter(x=[data.lon[0]], y=[data.lat[0]], mode="markers+text", text=["Depot"], textposition="bottom right",
-                             marker=dict(symbol="square", size=14, color="#191919"), name="Depot", showlegend=False))
-    fig.update_layout(**TATA, height=520, title=judul, xaxis_title="Bujur", yaxis_title="Lintang",
-                      legend=dict(title="Kendaraan dan rute"))
-    return fig
+        if pakai_jalan:
+            lon, lat = [], []
+            for a, b in zip(t[:-1], t[1:]):
+                seg = jalan["jalan"][f"{a}-{b}"]
+                km_jalan += seg["km"]
+                lon += [p[0] for p in seg["garis"]]
+                lat += [p[1] for p in seg["garis"]]
+        else:
+            lon, lat = list(data.lon[t]), list(data.lat[t])
+        fig.add_trace(Peta(lon=lon, lat=lat, mode="lines", name=f"K{i + 1}: " + "-".join(map(str, t)),
+                           line=dict(width=4, color=WARNA_RUTE[i % 8]), hoverinfo="name"))
+    n = data.n_pel
+    fig.add_trace(Peta(lon=list(data.lon[1:]), lat=list(data.lat[1:]), mode="markers+text", showlegend=False,
+                       text=[str(i) for i in range(1, n + 1)], textposition="top right",
+                       textfont=dict(size=14, color="#191919"), name="Pelanggan",
+                       marker=dict(size=13, color="#191919"),
+                       customdata=np.stack([data.q[1:], data.e[1:], data.l[1:]], axis=1),
+                       hovertemplate="Pelanggan %{text}<br>Permintaan %{customdata[0]:.2f} t"
+                                     "<br>Jendela %{customdata[1]:.1f}–%{customdata[2]:.1f} jam<extra></extra>"))
+    fig.add_trace(Peta(lon=[data.lon[0]], lat=[data.lat[0]], mode="markers+text", text=["Depot"], showlegend=False,
+                       textposition="bottom right", textfont=dict(size=14, color="#c0392b"), name="Depot",
+                       marker=dict(size=20, color="#c0392b"), hovertemplate="Depot (perkiraan dari Gambar 11 paper)<extra></extra>"))
+    pusat = dict(lat=float(np.mean(data.lat)), lon=float(np.mean(data.lon)))
+    rentang = max(np.ptp(data.lat), np.ptp(data.lon) * np.cos(np.radians(pusat["lat"])))
+    zoom = float(np.clip(np.log2(360 / max(rentang, 1e-3)) - 1.3, 3, 16))
+    peta_cfg = dict(style=style, center=pusat, zoom=zoom)
+    fig.update_layout(**TATA, height=620, title=judul, legend=dict(title="Kendaraan dan rute", bgcolor="rgba(255,255,255,0.85)",
+                                                                    x=0.01, y=0.99, xanchor="left", yanchor="top"))
+    fig.update_layout(map=peta_cfg) if baru else fig.update_layout(mapbox=peta_cfg)
+    st.plotly_chart(fig, key=f"{kunci}_fig", **W)
+    if pakai_jalan:
+        st.caption(f"Rute digambar mengikuti jalan OpenStreetMap (OSRM): ±{angka(km_jalan, 1)} km lewat jalan. Ini hanya "
+                   "visualisasi; biaya dan Z tetap memakai matriks jarak Tabel 5 paper. Koordinat depot adalah perkiraan "
+                   "dari Gambar 11 paper, jadi ruas dari/ke depot bisa lebih panjang dari kenyataan.")
+    else:
+        st.caption("Garis lurus antartitik, bukan jalur jalan sebenarnya.")
 
 
 def kurva_konvergensi(riwayat_list, grid):
@@ -236,9 +286,8 @@ if mode.startswith("📊"):
         baris = d_sk[d_sk.algoritma == pilih].sort_values("Z").iloc[0]
         rute = parse_rute(baris["rute"])
         sol = vc.evaluasi(rute, data)
-        st.plotly_chart(peta_rute(rute, data, f"{NAMA.get(pilih, pilih)} — {sk}: {sol['n']} kendaraan, "
-                                              f"{angka(sol['jarak'], 1)} km, Z = {angka(baris['Z'])}"), **W)
-        st.caption("Garis lurus antartitik, bukan jalur jalan sebenarnya.")
+        peta_rute(rute, data, f"{NAMA.get(pilih, pilih)} — {sk}: {sol['n']} kendaraan, "
+                              f"{angka(sol['jarak'], 1)} km (matriks paper), Z = {angka(baris['Z'])}", kunci="peta1")
         c1, c2 = st.columns(2)
         c1.dataframe(vc.tabel_rute(sol, data), hide_index=True, **W)
         c2.dataframe(vc.cek_kendala(sol, data), hide_index=True, **W)
@@ -349,8 +398,8 @@ with tab[1]:
     baris = df[df.algoritma == pilih].sort_values("Z").iloc[0]
     rute = parse_rute(baris["rute"])
     sol = vc.evaluasi(rute, data)
-    st.plotly_chart(peta_rute(rute, data, f"{NAMA.get(pilih, pilih)}: {sol['n']} kendaraan, {angka(sol['jarak'], 1)} km, "
-                                          f"{angka(sol['biaya'])} CNY"), **W)
+    peta_rute(rute, data, f"{NAMA.get(pilih, pilih)}: {sol['n']} kendaraan, {angka(sol['jarak'], 1)} km (matriks paper), "
+                          f"{angka(sol['biaya'])} CNY", kunci="peta2")
 with tab[2]:
     series = {a: [r["_rw"] for r in hasil if r["algoritma"] == a] for a in df.algoritma.unique() if a != "G0"}
     if series:

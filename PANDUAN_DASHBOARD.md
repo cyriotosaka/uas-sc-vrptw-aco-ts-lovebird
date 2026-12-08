@@ -25,7 +25,7 @@ Mode ini membaca semua `kode/hasil/hasil_*.xlsx` dan `riwayat_*.pkl`, jadi angka
 | Sebaran Z | Boxplot dan titik Z dari 30 ulangan per algoritma |
 | Konvergensi | Gap rata-rata terhadap Z\* (%) vs jumlah evaluasi (skala log) |
 | Antar-skenario | Z rata-rata dan % capai Z\* untuk semua skenario sekaligus |
-| Peta rute terbaik | Peta rute, tabel rute, dan cek kendala dari solusi terbaik tiap algoritma |
+| Peta rute terbaik | Peta asli Dalian dengan rute **mengikuti jalan** (OpenStreetMap) atau garis lurus, plus tabel rute dan cek kendala |
 | Unduh | Excel ringkasan semua skenario dan semua ulangan |
 
 - Z\* dihitung otomatis sebagai Z terkecil dari **semua** algoritma. Kalau TS/LB menemukan Z lebih kecil, semua tabel ikut menyesuaikan.
@@ -33,7 +33,7 @@ Mode ini membaca semua `kode/hasil/hasil_*.xlsx` dan `riwayat_*.pkl`, jadi angka
 
 ![Ringkasan](docs/screenshots/01_hasil_ringkasan.png)
 ![Konvergensi](docs/screenshots/03_hasil_konvergensi.png)
-![Peta rute](docs/screenshots/05_hasil_peta_rute.png)
+![Peta rute jalan asli](docs/screenshots/08_peta_jalan_asli.png)
 
 ### ▶️ Jalankan optimasi (demo langsung)
 - Mode ini menjalankan algoritma secara langsung dengan kerangka UAS: pilih skenario, algoritma, jumlah ulangan, dan seed awal.
@@ -62,7 +62,17 @@ Sidebar "Status algoritma" menunjukkan apa yang masih kurang: ⏳ file belum dib
 - Screenshot untuk laporan ada di `docs/screenshots/`. Ambil ulang setelah TS dan LB masuk.
 - Tab "Peta rute terbaik" bisa dipakai untuk membandingkan rute ACO/TS/LB: jumlah kendaraan, jarak, dan pelanggan yang dilayani di luar jendela.
 
-## 5. Versi web (Vercel)
+## 5. Peta jalan asli
+
+- Rute digambar di atas peta asli Jinzhou, Dalian (lokasi kasus R-FAPDC paper) dan mengikuti jalan OpenStreetMap.
+- Geometri jalan untuk semua 182 pasangan titik sudah diambil sekali dari OSRM dan disimpan di `kode/jalan_osm.json`. Dashboard tidak butuh API key, dan rute tetap tampil saat demo tanpa internet; hanya gambar peta dasarnya yang butuh internet.
+- Kalau koordinat di Excel diubah, jalankan ulang `python ambil_jalan_osm.py` (±4 menit).
+- Kalau Excel yang diunggah koordinatnya berbeda, dashboard otomatis kembali ke garis lurus.
+- Ini **hanya visualisasi**: Z dan biaya tetap memakai matriks jarak Tabel 5 paper. Jarak lewat jalan OSM rata-rata ±18% lebih panjang.
+- Koordinat depot hanya perkiraan dari Gambar 11 paper, jadi ruas dari/ke depot bisa memutar.
+- Kenapa bukan Google Maps? Google tidak menyediakan rute mengemudi di China daratan, butuh API key berbayar, dan petanya bergeser (sistem koordinat GCJ-02).
+
+## 6. Versi web (Vercel)
 
 **URL:** https://uas-sc-vrptw-dashboard.vercel.app
 

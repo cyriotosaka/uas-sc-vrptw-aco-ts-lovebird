@@ -16,6 +16,7 @@ const salin = (rel) => { cpSync(join(KODE, rel), join(OUT, "app", rel)); files.p
 // semua modul Python di kode/ (ts.py dan lovebird.py otomatis ikut begitu dibuat)
 for (const f of readdirSync(KODE)) if (f.endsWith(".py")) salin(f);
 salin("Data_Paper_Sun2022.xlsx");
+if (existsSync(join(KODE, "jalan_osm.json"))) salin("jalan_osm.json");   // geometri jalan untuk peta
 // hasil eksperimen untuk mode "Hasil eksperimen"
 const H = join(KODE, "hasil");
 if (existsSync(H)) for (const f of readdirSync(H)) if (/^(hasil|riwayat)_.+\.(xlsx|pkl)$/.test(f)) salin(`hasil/${f}`);
