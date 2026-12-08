@@ -1,0 +1,64 @@
+# Panduan Dashboard UAS (ACO · Tabu Search · Lovebird)
+
+Dashboard ini adalah versi UAS dari dashboard UTS (`app_dashboard.py` di repo `vrptw-ga`). Isinya sudah memakai kerangka eksperimen UAS: skenario S1/S2a/S2b/S3, anggaran evaluasi, dan perbandingan ACO, TS, LB, GA0, serta G0.
+
+## 1. Menjalankan
+
+```powershell
+cd kode
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run app_dashboard.py
+```
+
+Browser akan terbuka di `http://localhost:8501`.
+
+## 2. Dua mode
+
+### 📊 Hasil eksperimen (untuk laporan dan presentasi)
+Mode ini membaca semua `kode/hasil/hasil_*.xlsx` dan `riwayat_*.pkl`, jadi angkanya **sama persis dengan laporan**. Tidak ada yang dihitung ulang.
+
+| Tab | Isi |
+|---|---|
+| Ringkasan | Tabel per skenario: Z rata-rata, SD, Z terbaik/terburuk, gap, % capai Z\*, evaluasi ke solusi terbaik, % layak, waktu |
+| Sebaran Z | Boxplot dan titik Z dari 30 ulangan per algoritma |
+| Konvergensi | Gap rata-rata terhadap Z\* (%) vs jumlah evaluasi (skala log) |
+| Antar-skenario | Z rata-rata dan % capai Z\* untuk semua skenario sekaligus |
+| Peta rute terbaik | Peta rute, tabel rute, dan cek kendala dari solusi terbaik tiap algoritma |
+| Unduh | Excel ringkasan semua skenario dan semua ulangan |
+
+- Z\* dihitung otomatis sebagai Z terkecil dari **semua** algoritma. Kalau TS/LB menemukan Z lebih kecil, semua tabel ikut menyesuaikan.
+- Sakelar "Tampilkan varian ACO" menampilkan ACO-AS dan ACO-ACS (bahan pembahasan Okky).
+
+![Ringkasan](docs/screenshots/01_hasil_ringkasan.png)
+![Konvergensi](docs/screenshots/03_hasil_konvergensi.png)
+![Peta rute](docs/screenshots/05_hasil_peta_rute.png)
+
+### ▶️ Jalankan optimasi (demo langsung)
+- Mode ini menjalankan algoritma secara langsung dengan kerangka UAS: pilih skenario, algoritma, jumlah ulangan, dan seed awal.
+- Parameter ACO bisa diubah dari panel "Parameter ACO", misalnya untuk menunjukkan efek q0 di S3.
+- Data bisa diganti dengan mengunggah Excel berformat `Data_Paper_Sun2022.xlsx`.
+- Hasilnya hanya untuk demo. **Angka laporan tetap dari mode "Hasil eksperimen"** (30 ulangan, dijalankan di satu laptop).
+
+![Jalankan optimasi](docs/screenshots/06_jalankan_perbandingan.png)
+
+## 3. Agar TS dan Lovebird muncul di dashboard (Alfan dan Hafidz)
+
+Dashboard **tidak perlu diedit**. Algoritma didaftarkan otomatis oleh `kode/daftar_algoritma.py`:
+
+1. Salin `kode/templat_algoritma.py` menjadi `kode/ts.py` (Alfan) atau `kode/lovebird.py` (Hafidz).
+2. Ganti nama fungsinya menjadi **`run_ts`** atau **`run_lb`**, dan label `"XXX"` menjadi `"TS"` atau `"LB"`.
+3. Isi `PARAM_TERPILIH = dict(...)` dengan parameter hasil penyetelan.
+4. Cek: `python -c "import daftar_algoritma as d; print(list(d.ALGORITMA), d.BELUM_ADA)"`. TS/LB harus muncul di daftar pertama.
+   - Mode "Jalankan optimasi" langsung bisa memakai algoritmamu.
+5. Jalankan `python jalankan_eksperimen.py TS` (atau `LB`). File `hasil/hasil_TS.xlsx` dan `riwayat_TS.pkl` terbentuk.
+   - Mode "Hasil eksperimen" otomatis menampilkan algoritmamu di semua tab, dengan warna tetap (TS hijau, LB kuning).
+6. Commit `ts.py`/`lovebird.py` dan file hasilnya, lalu push.
+
+Sidebar "Status algoritma" menunjukkan apa yang masih kurang: ⏳ file belum dibuat, atau ✅ tetapi hasil eksperimen belum ada.
+
+## 4. Untuk Hafidz (bagian 4.6: analisis rute dan dashboard)
+- Screenshot untuk laporan ada di `docs/screenshots/`. Ambil ulang setelah TS dan LB masuk.
+- Tab "Peta rute terbaik" bisa dipakai untuk membandingkan rute ACO/TS/LB: jumlah kendaraan, jarak, dan pelanggan yang dilayani di luar jendela.
+- Kalau mau deploy versi web seperti UTS (Vercel + stlite), tambahkan semua file `.py` di `kode/` dan folder `hasil/` ke daftar `files` di `index.html`. Versi browser jauh lebih lambat, jadi pakai skenario S2 untuk demo.

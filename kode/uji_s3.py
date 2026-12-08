@@ -2,7 +2,7 @@
 from multiprocessing import Pool
 import pandas as pd
 import aco, uas_core as uc, vrptw_core as vc
-from jalankan_eksperimen import PARAM_ACO
+from daftar_algoritma import PARAM_ACO
 
 def kerja(a):
     q0, eta, seed = a

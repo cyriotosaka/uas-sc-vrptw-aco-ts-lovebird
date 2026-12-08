@@ -1,20 +1,23 @@
 """TEMPLAT untuk TS (Alfan) dan Lovebird (Hafidz).
 
-Salin file ini menjadi ts.py atau lovebird.py, lalu isi bagian TODO.
+Salin file ini menjadi ts.py (fungsi run_ts) atau lovebird.py (fungsi run_lb),
+ganti nama fungsi run_xxx dan label "XXX" ("TS" / "LB"), lalu isi bagian TODO.
+Begitu file ada, algoritma otomatis muncul di jalankan_eksperimen.py dan dashboard.
 Aturan wajib agar hasil sebanding dengan ACO / GA0 / G0:
 1. SEMUA penilaian solusi lengkap (termasuk tetangga local search) lewat ev.nilai(perm).
    perm = list urutan 13 pelanggan (permutasi 1..13), rute dipecah otomatis oleh dekode split.
 2. Berhenti saat anggaran habis: ev.nilai() melempar uc.AnggaranHabis.
 3. Pakai random.Random(seed), jangan random global.
 4. Kembalikan uc.hasil_standar(...) agar kolom Excel seragam.
-Lalu daftarkan di jalankan_eksperimen.py -> ALGORITMA.
+5. Simpan parameter hasil penyetelan di PARAM_TERPILIH (dipakai eksperimen dan dashboard).
 """
 import random
 import time
 
 import uas_core as uc
 
-PARAM_BAWAAN = dict()  # TODO: parameter algoritma kamu
+PARAM_BAWAAN = dict()    # TODO: parameter bawaan algoritma kamu
+PARAM_TERPILIH = dict()  # TODO: isi dengan hasil penyetelan (seed 1-10, skenario S1)
 
 
 def run_xxx(d, sk: uc.Skenario, seed: int, params: dict | None = None) -> dict:

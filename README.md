@@ -8,6 +8,8 @@ Perbandingan tiga metaheuristik untuk optimasi rute distribusi produk pertanian 
 | Alfan Ghofari Prasanna Firmansyah | 5026231208 | **Tabu Search (TS)** | Perbandingan 5 algoritma: uji Friedman dan Wilcoxon, peringkat, boxplot |
 | Muhammad Ikhwanul Hafidz | 5026231192 | **Lovebird Algorithm (LB)** | Dashboard Streamlit dan analisis/perbandingan peta rute |
 
+> 🖥️ **Dashboard:** `cd kode && streamlit run app_dashboard.py`. Panduan lengkap ada di [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md).
+
 ---
 
 ## Status pekerjaan
@@ -17,20 +19,21 @@ Perbandingan tiga metaheuristik untuk optimasi rute distribusi produk pertanian 
 - Implementasi ACO (`kode/aco.py`) dengan varian AS, ACS, dan ACS + 2-opt.
 - Penyetelan parameter ACO: 45 konfigurasi × 10 seed di S1 (`kode/hasil/tuning_aco.xlsx`).
 - Eksperimen utama G0, GA0, dan ACO (+ varian AS/ACS sebagai pembanding) di S1, S2a, S2b, S3 × 30 seed.
+- Dashboard Streamlit UAS (`kode/app_dashboard.py`). TS/LB tampil otomatis begitu filenya ada ([panduan](PANDUAN_DASHBOARD.md)).
 - Laporan bagian Okky: **`Laporan_Hasil_UAS_Bagian_Okky_ACO.docx`**. Bagian anggota lain ditandai kotak abu-abu `[Bagian Alfan: ...]` dan `[Bagian Hafidz: ...]`.
 
 ### ⏳ Belum (dilanjutkan)
 **Alfan (TS)**
 - [ ] Buat `kode/ts.py` dari `kode/templat_algoritma.py`.
 - [ ] Setel parameter di S1 dengan seed 1–10 (contoh: lihat `kode/tuning_aco.py`).
-- [ ] Daftarkan `"TS"` di `ALGORITMA` pada `jalankan_eksperimen.py`, lalu jalankan `python jalankan_eksperimen.py TS`.
+- [ ] Beri nama fungsi `run_ts` dan isi `PARAM_TERPILIH` (otomatis terdaftar lewat `daftar_algoritma.py`), lalu jalankan `python jalankan_eksperimen.py TS`.
 - [ ] Isi laporan: 2.3, 3.5, 4.3, 3.3 (uji statistik), dan 4.5 (perbandingan 5 algoritma).
 
 **Hafidz (Lovebird)**
 - [ ] Buat `kode/lovebird.py` dari `kode/templat_algoritma.py`.
 - [ ] Setel parameter di S1 dengan seed 1–10.
-- [ ] Daftarkan `"LB"` di `ALGORITMA`, lalu jalankan `python jalankan_eksperimen.py LB`.
-- [ ] Isi laporan: 2.4, 3.6, 4.4, dan 4.6 (analisis rute dan dashboard).
+- [ ] Beri nama fungsi `run_lb` dan isi `PARAM_TERPILIH` (otomatis terdaftar), lalu jalankan `python jalankan_eksperimen.py LB`.
+- [ ] Isi laporan: 2.4, 3.6, 4.4, dan 4.6 (analisis rute dan dashboard; screenshot di `docs/screenshots/`).
 
 **Bersama (setelah TS dan LB selesai)**
 - [ ] Jalankan ulang **semua algoritma di satu laptop yang sama** supaya waktu komputasi sebanding.
@@ -81,6 +84,8 @@ Parameter ACO terpilih: ACS + 2-opt, 20 semut, α = 1, β = 3, ρ = 0,3, q0 = 0,
 ```
 UAS SC/
 ├── README.md                                    ← file ini (konteks dan status)
+├── PANDUAN_DASHBOARD.md                         ← cara pakai dashboard dan menambahkan TS/LB
+├── docs/screenshots/                            ← screenshot dashboard
 ├── Proposal_UAS_Soft_Computing_ACO_TS_Lovebird.docx   ← proposal final
 ├── Proposal_UAS_Soft_Computing_Greedy_GA_Modifikasi.docx  ← proposal versi lama (arsip)
 ├── Laporan_Hasil_UAS_Bagian_Okky_ACO.docx       ← draf laporan (isi bagianmu di sini)
@@ -90,6 +95,8 @@ UAS SC/
     ├── aco.py                 ACO (Okky)
     ├── templat_algoritma.py   templat untuk ts.py dan lovebird.py
     ├── tuning_aco.py          contoh penyetelan parameter (paralel)
+    ├── daftar_algoritma.py    daftar algoritma (TS/LB terdaftar otomatis)
+    ├── app_dashboard.py       dashboard Streamlit
     ├── jalankan_eksperimen.py eksperimen bersama S1/S2a/S2b/S3 × 30 seed
     ├── uji_s3.py              analisis tambahan ACO di S3
     ├── analisis_okky.py       tabel dan gambar bagian ACO
@@ -99,6 +106,8 @@ UAS SC/
 ```
 
 ## Cara menjalankan
+
+Untuk dashboard, lihat [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md).
 
 ```bash
 cd kode
