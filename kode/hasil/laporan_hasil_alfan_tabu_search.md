@@ -139,6 +139,28 @@ Riwayat mencatat evaluasi dan Z best-so-far hanya saat membaik. Evaluasi sampai 
 | S2b | 1097.388231 | 20.366667 | 822 | 2060.600000 | 4325 |
 | S3 | 2107.958368 | 22.600000 | 837 | 2619.866667 | 9057 |
 
+### 6.1 Gambar hasil TS aktif
+
+Gambar dihasilkan dari hasil 120 run yang sama, tanpa mengulang eksperimen. Seluruh grafik hanya menampilkan TS, bukan perbandingan ACO atau GA0.
+
+![Konvergensi TS pada S1](gambar/konvergensi_S1_alfan_tabu_search.png)
+
+Kurva menunjukkan rata-rata Z best-so-far dari 30 seed; pita menunjukkan minimum–maksimum, bukan confidence interval. Garis putus-putus adalah Z terbaik yang ditemukan, bukan optimum yang terbukti.
+
+![Sebaran hasil TS pada S2a dan S2b](gambar/sebaran_S2_alfan_tabu_search.png)
+
+Titik adalah hasil akhir tiap seed; jitter horizontal hanya memisahkan titik yang bertumpuk. Garis hitam menunjukkan rata-rata. Kedua panel menggunakan skala Z yang sama.
+
+![Rute terbaik TS pada S1](gambar/rute_S1_alfan_tabu_search.png)
+
+Contoh rute dipilih berdasarkan Z terkecil, lalu seed terkecil. Garis menghubungkan koordinat pelanggan dan depot, bukan lintasan jalan sebenarnya.
+
+Untuk membuat ulang gambar:
+
+```bash
+python3 /run/media/alfan_ghofari/Data/BARU/KULIAH/7/SC/cila/eksperimen_tabu_search/kode/analisis_alfan_tabu_search.py
+```
+
 ## 7. Validasi
 
 Pada sesi eksekusi ulang, runner selesai dengan exit code 0; 120 run memiliki seed lengkap dan anggaran tepat. Semua kolom selain waktu sama dengan hasil sebelumnya; riwayat identik byte. Output standar dan salinan Alfan identik byte. Sembilan pengujian aktif lulus: aspiration/reverse arcs, anggaran/evaluator, cache/tuning, parameter tidak valid, kompatibilitas output, neighborhood, tabu/pemindaian parsial, registry, reproduksibilitas/S3. Sebanyak 59 file terlacak selain output TS yang dilindungi tetap identik SHA-256, termasuk pekerjaan Okky. Ini catatan sesi eksekusi ulang, bukan pengujian ulang ACO.
@@ -149,7 +171,7 @@ S1 dan S3 mencapai best-known pada 30/30 run. Std Z nol menunjukkan kestabilan n
 
 S2a mencapai best-known pada 16/30 run dan memiliki total satu kunjungan melanggar toleransi. S2b mencapai 29/30 run tanpa pelanggaran toleransi. Penambahan evaluasi membantu kualitas pada dataset ini; generalisasi pada dataset lain belum dibuktikan.
 
-S3 tidak memiliki pelanggaran dan Z akhirnya sama dengan S1. Ini tidak berarti penalti tidak memengaruhi pencarian. Belum ada uji statistik lintas algoritma atau perbandingan waktu terkontrol dengan ACO; tidak ada klaim TS lebih unggul. Ruang tuning berbeda. Waktu tuning dan eksperimen utama berasal dari sesi berbeda. Konvergensi disajikan secara numerik tanpa gambar tambahan.
+S3 tidak memiliki pelanggaran dan Z akhirnya sama dengan S1. Ini tidak berarti penalti tidak memengaruhi pencarian. Belum ada uji statistik lintas algoritma atau perbandingan waktu terkontrol dengan ACO; tidak ada klaim TS lebih unggul. Ruang tuning berbeda. Waktu tuning dan eksperimen utama berasal dari sesi berbeda. Konvergensi disajikan dalam tabel, riwayat numerik lengkap, dan grafik pada bagian 6.1.
 
 ## 9. Sumber dan reproduksi
 
