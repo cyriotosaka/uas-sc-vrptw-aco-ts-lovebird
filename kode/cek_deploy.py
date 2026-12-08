@@ -95,7 +95,7 @@ def cek_algoritma_jalan():
 
 def cek_file_hasil():
     import pandas as pd
-    kolom = {"algoritma", "skenario", "seed", "Z", "rute", "eval_terbaik", "pelanggaran_toleransi", "waktu"}
+    kolom = {"algoritma", "skenario", "seed", "Z", "rute", "eval_terbaik", "pelanggaran_toleransi", "waktu", "n_evals"}
     ada = []
     for f in sorted(glob.glob("hasil/hasil_*.xlsx")):
         df = pd.read_excel(f)
@@ -106,6 +106,17 @@ def cek_file_hasil():
         sk = set(df["skenario"])
         if sk != {"S1", "S2a", "S2b", "S3"}:
             raise RuntimeError(f"{f} harus berisi 4 skenario (S1, S2a, S2b, S3), ditemukan {sorted(sk)}.")
+        if alg != "G0":
+            import uas_core as uc
+            seed_wajib = set(uc.SEEDS)
+            for s_, g in df.groupby("skenario"):
+                seed_ada = set(pd.to_numeric(g["seed"], errors="coerce").dropna().astype(int))
+                if len(g) != 30 or seed_ada != seed_wajib:
+                    raise RuntimeError(f"{f} skenario {s_}: wajib 30 ulangan dengan seed 2026-2055 (ditemukan {len(g)} "
+                                       f"baris). Jangan pakai seed penyetelan (1-10). Jalankan ulang jalankan_eksperimen.py.")
+                if (g["n_evals"] > uc.SKENARIO[s_].anggaran).any():
+                    raise RuntimeError(f"{f} skenario {s_}: ada ulangan yang melebihi anggaran "
+                                       f"{uc.SKENARIO[s_].anggaran} evaluasi. Semua evaluasi wajib lewat ev.nilai().")
         if alg != "G0" and not Path(f"hasil/riwayat_{alg}.pkl").exists():
             raise RuntimeError(f"hasil/riwayat_{alg}.pkl tidak ada. Ikut commit file .pkl yang dibuat jalankan_eksperimen.py.")
         ada.append(f"{alg} ({len(df)} baris)")

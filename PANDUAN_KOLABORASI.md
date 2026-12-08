@@ -153,13 +153,28 @@ Lalu edit filenya:
    - Untuk penyetelan paralel atau grafik, buat file terpisah (misalnya `tuning_ts.py`, contohnya `tuning_aco.py`).
 5. **Jangan mengubah** `vrptw_core.py`, `uas_core.py`, `Data_Paper_Sun2022.xlsx`, `daftar_algoritma.py`, `app_dashboard.py`, `.github/`, `deploy_vercel/`, dan `vercel.json`. Kalau perlu diubah, bilang ke Okky dulu.
 
+### C1b. Setel parameter (protokol sama dengan ACO)
+1. Di `ts.py`/`lovebird.py`, buat `GRID_TUNING`, yaitu daftar konfigurasi yang mau dicoba. Contoh:
+   ```python
+   GRID_TUNING = [dict(panjang_tabu=t, n_tetangga=n) for t in (5, 10, 15) for n in (20, 50, 100)]
+   ```
+   Usahakan **minimal 9 konfigurasi** dan mencakup parameter utama algoritmamu. ACO memakai 45 konfigurasi.
+2. Jalankan:
+   ```powershell
+   python tuning_umum.py TS      # atau LB
+   ```
+   - Penyetelan selalu di **S1, seed 1–10**, dengan peringkat: Z rata-rata terkecil → % capai Z* terbesar → evaluasi ke solusi terbaik terkecil. Sama persis dengan ACO.
+   - **Jangan** menyetel dengan seed 2026–2055. Seed itu khusus eksperimen utama, supaya tidak curang.
+3. Salin konfigurasi peringkat 1 yang dicetak di layar ke `PARAM_TERPILIH`.
+4. Commit juga `hasil/tuning_TS.xlsx` (atau `tuning_LB.xlsx`).
+
 ### C2. Cek cepat
 ```powershell
 python -c "import daftar_algoritma as d; print(list(d.ALGORITMA), d.BELUM_ADA)"
 ```
 `TS` (atau `LB`) harus muncul di daftar pertama, dan tidak ada di `BELUM_ADA`.
 
-### C3. Jalankan eksperimen utama (30 seed × 4 skenario)
+### C3. Jalankan eksperimen utama (30 seed × 4 skenario, setelah PARAM_TERPILIH terisi)
 ```powershell
 python jalankan_eksperimen.py TS     # Alfan
 python jalankan_eksperimen.py LB     # Hafidz
@@ -191,8 +206,8 @@ git merge main
 ### D2. Commit file kamu saja
 ```powershell
 git status                                   # lihat file apa saja yang berubah
-git add ts.py hasil/hasil_TS.xlsx hasil/riwayat_TS.pkl          # Alfan
-git add lovebird.py hasil/hasil_LB.xlsx hasil/riwayat_LB.pkl    # Hafidz
+git add ts.py hasil/hasil_TS.xlsx hasil/riwayat_TS.pkl hasil/tuning_TS.xlsx hasil/ringkasan_TS.xlsx hasil/gambar/*_TS.png          # Alfan
+git add lovebird.py hasil/hasil_LB.xlsx hasil/riwayat_LB.pkl hasil/tuning_LB.xlsx hasil/ringkasan_LB.xlsx hasil/gambar/*_LB.png  # Hafidz
 git commit -m "TS: implementasi dan hasil 30 seed"
 ```
 - Tambahkan juga script penyetelanmu (misalnya `tuning_ts.py`) dan hasil penyetelan bila ada.
@@ -218,7 +233,64 @@ git push                             # berikutnya cukup ini
 
 ---
 
-## E. Error yang sering muncul
+## E. Supaya hasil dan laporanmu setara dengan bagian ACO (Okky)
+
+### E1. Protokol eksperimen (WAJIB sama)
+| Hal | Nilai | Dijamin oleh |
+|---|---|---|
+| Data dan fungsi objektif | `Data_Paper_Sun2022.xlsx`, Z = C1 + C2 + C3 + (1 − F) | `vrptw_core.py` (jangan diubah) |
+| Representasi solusi | Permutasi 13 pelanggan → dekode split | `ev.nilai(perm)` |
+| Anggaran | S1 40.200 · S2a 2.000 · S2b 5.000 · S3 40.200 + penalti 1.000 | `uas_core.py`, dicek `cek_deploy.py` |
+| 1 evaluasi | 1 solusi lengkap dinilai, **termasuk tetangga** | `ev.nilai()`, dicek `cek_deploy.py` |
+| Penyetelan | S1, seed 1–10, kriteria peringkat yang sama | `tuning_umum.py` |
+| Eksperimen utama | 30 ulangan, seed 2026–2055, 4 skenario | `jalankan_eksperimen.py`, dicek `cek_deploy.py` |
+| Z* | Z terkecil dari **semua** algoritma | dashboard dan `analisis_algoritma.py` |
+| Waktu komputasi | Final run semua algoritma di **satu laptop** (Okky) | Bersama, setelah TS dan LB selesai |
+
+### E2. Tabel dan gambar laporan
+Jalankan setelah `hasil_TS.xlsx`/`hasil_LB.xlsx` jadi:
+```powershell
+python analisis_algoritma.py TS      # atau LB
+```
+Format, gaya, dan ukurannya sama dengan bagian ACO. Contohnya bisa dibandingkan dengan `python analisis_algoritma.py ACO`.
+
+| Keluaran | Padanan di laporan ACO | Isi di laporanmu |
+|---|---|---|
+| `ringkasan_TS.xlsx` sheet `Tuning_top10` | Tabel 8 | Hasil penyetelan |
+| sheet `S1` | Tabel 11 | Hasil S1 |
+| `gambar/konvergensi_S1_TS.png` | Gambar 2 | Kurva konvergensi S1 |
+| `gambar/rute_TS_S1.png` | Gambar 3 | Rute terbaik S1 |
+| sheet `Rute_S1`, `Kendala_S1` | Tabel 12, 13 | Rincian rute dan cek kendala |
+| sheet `S2a`, `S2b` | Tabel 14, 15 | Hasil S2 |
+| `gambar/sebaran_S2_TS.png` | Gambar 4 | Sebaran Z S2a dan S2b |
+| sheet `S3` | Tabel 16 | Hasil S3 |
+
+Kalau mau membandingkan varian algoritmamu (misalnya TS tanpa kriteria aspirasi, seperti ACO-AS/ACO-ACS di bagian ACO):
+- daftarkan varian bernama `TS-nama` di `jalankan_eksperimen.py` **di laptopmu**, lalu jalankan;
+- file `hasil_TS-nama.xlsx` otomatis ikut di tabel dan gambar `analisis_algoritma.py`.
+
+### E3. Struktur subbab (ikuti urutan bagian 4.2 ACO)
+Isi di kotak abu-abu laporan `Laporan_Hasil_UAS_Bagian_Okky_ACO.docx`:
+
+**Metodologi, 3.5 (TS) / 3.6 (LB)**, meniru 3.4:
+- 3.x.1 Representasi dan cara membangkitkan tetangga (TS) / cara memperbarui posisi lovebird pada permutasi (LB)
+- 3.x.2 Mekanisme khusus: daftar tabu dan kriteria aspirasi (TS) / fase eksplorasi–eksploitasi (LB)
+- 3.x.3 Parameter: tabel ruang penyetelan dan parameter terpilih (dari `tuning_XX.xlsx`)
+
+**Hasil, 4.3 (TS) / 4.4 (LB)**, meniru 4.2:
+- 4.x.1 Penyetelan Parameter: Tabel penyetelan + 1 paragraf pengaruh parameter utama
+- 4.x.2 Skenario S1: tabel S1, kurva konvergensi, rute terbaik, rincian rute, dan cek kendala
+- 4.x.3 Skenario S2: tabel S2a dan S2b, gambar sebaran
+- 4.x.4 Skenario S3: tabel S3; jelaskan bila ada ulangan yang tidak mencapai Z* dan kenapa
+- 4.x.5 Kelebihan dan Kekurangan TS/LB pada Kasus Ini
+
+**Cara menulis angka**, sama dengan bagian ACO:
+- koma desimal (1.004,07), 2 angka di belakang koma untuk Z dan biaya, 1 angka untuk persen;
+- sebut Z* = 1.004,07, kecuali algoritmamu menemukan yang lebih kecil. Kalau begitu, **kabari Okky**, karena Z* semua tabel berubah;
+- "capai Z*" ditulis sebagai persentase dari 30 ulangan;
+- bandingkan selalu dengan GA0 dan G0 (baseline UTS) di skenario yang sama.
+
+## F. Error yang sering muncul
 
 | Pesan | Penyebab | Solusi |
 |---|---|---|
@@ -236,10 +308,12 @@ git push                             # berikutnya cukup ini
 | Actions: `The token provided ... is not valid` | Token Vercel kedaluwarsa atau dihapus | Okky membuat token baru (A1) dan mengganti secret (A2) |
 | Website belum berubah | Deploy belum selesai, atau browser memakai cache | Cek tab Actions, lalu Ctrl+F5 |
 
-## F. Checklist sebelum push
+## G. Checklist sebelum push
 - [ ] `git merge main` sudah dilakukan (D1)
+- [ ] Parameter disetel dengan `tuning_umum.py` (seed 1–10), lalu `PARAM_TERPILIH` diisi
 - [ ] `python cek_deploy.py` → **SEMUA AMAN**
+- [ ] `python analisis_algoritma.py TS/LB` sudah dijalankan untuk tabel dan gambar laporan
 - [ ] Dashboard lokal menampilkan algoritmaku tanpa error
-- [ ] Yang di-commit hanya fileku (`ts.py`/`lovebird.py`, `hasil_XX.xlsx`, `riwayat_XX.pkl`, script penyetelanku)
+- [ ] Yang di-commit hanya fileku (`ts.py`/`lovebird.py`, `hasil_XX.xlsx`, `riwayat_XX.pkl`, `tuning_XX.xlsx`, `ringkasan_XX.xlsx`, gambar `*_XX.png`)
 - [ ] Tidak ada perubahan di file inti (C1 aturan 5)
 - [ ] Push ke branch sendiri, lalu buat Pull Request

@@ -104,6 +104,9 @@ UAS SC/
     ├── jalankan_eksperimen.py eksperimen bersama S1/S2a/S2b/S3 × 30 seed
     ├── uji_s3.py              analisis tambahan ACO di S3
     ├── analisis_okky.py       tabel dan gambar bagian ACO
+    ├── tuning_umum.py         penyetelan TS/LB dengan protokol yang sama dengan ACO
+    ├── analisis_algoritma.py  tabel dan gambar laporan untuk TS/LB (format sama dengan ACO)
+    ├── cek_deploy.py          pengecekan sebelum push (dijalankan juga oleh GitHub)
     ├── Data_Paper_Sun2022.xlsx
     ├── requirements.txt
     └── hasil/                 hasil_<ALG>.xlsx, riwayat_<ALG>.pkl (kurva konvergensi), gambar/

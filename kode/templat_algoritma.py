@@ -17,7 +17,8 @@ import time
 import uas_core as uc
 
 PARAM_BAWAAN = dict()    # TODO: parameter bawaan algoritma kamu
-PARAM_TERPILIH = dict()  # TODO: isi dengan hasil penyetelan (seed 1-10, skenario S1)
+PARAM_TERPILIH = dict()  # TODO: isi dengan konfigurasi peringkat 1 dari: python tuning_umum.py TS/LB
+GRID_TUNING = []         # TODO: daftar dict parameter yang dicoba saat penyetelan (lihat tuning_umum.py)
 
 
 def run_xxx(d, sk: uc.Skenario, seed: int, params: dict | None = None) -> dict:
