@@ -235,6 +235,74 @@ def rute_baku(teks):
     return sorted(parse_rute(teks))
 
 
+def peringkat_skenario(d, bks):
+    """Peringkat algoritma pada satu skenario: Z rata-rata, lalu % capai Z*, lalu evaluasi ke solusi terbaik."""
+    t = d.groupby("algoritma").agg(Z=("Z", "mean"), capai=("Z", lambda z: 100 * (z < bks + 1e-6).mean()),
+                                   ev=("eval_terbaik", "mean"), waktu=("waktu", "mean"))
+    t = t.sort_values(["Z", "capai", "ev"], ascending=[True, False, True])
+    t["peringkat"] = range(1, len(t) + 1)
+    return t
+
+
+def kesimpulan_algoritma(d_all, bks_all):
+    algs = [a for a in urut_alg(d_all.algoritma.unique()) if a != "G0" and not a.startswith("ACO-")]
+    d = d_all[d_all.algoritma.isin(algs)]
+    sks = [k for k in uc.SKENARIO if k in set(d.skenario)]
+    per = {k: peringkat_skenario(d[d.skenario == k], bks_all[k]) for k in sks}
+    rank = pd.DataFrame({k: per[k]["peringkat"] for k in sks}).loc[algs]
+    menang = {a: sum(per[k].index[0] == a for k in sks) for a in algs}
+    gap = {a: np.mean([100 * (per[k].loc[a, "Z"] - bks_all[k]) / bks_all[k] for k in sks]) for a in algs}
+    urut = sorted(algs, key=lambda a: (rank.loc[a].mean(), -menang[a], gap[a]))
+    juara = urut[0]
+    seri = [a for a in urut[1:] if np.isclose(rank.loc[a].mean(), rank.loc[juara].mean())]
+
+    bagian("Kesimpulan: algoritma terbaik",
+           "Peringkat tiap skenario disusun dari Z rata-rata 30 ulangan, lalu persentase ulangan yang mencapai Z*, lalu "
+           "jumlah evaluasi sampai solusi terbaik. Greedy dan varian ACO tidak ikut diperingkat.")
+    s1 = per.get("S1")
+    tercepat = s1["ev"].idxmin() if s1 is not None else juara
+    stabil = max(algs, key=lambda a: (np.mean([per[k].loc[a, "capai"] for k in sks]), -rank.loc[a].mean()))
+    pendek = {"ACO": "ACO", "TS": "Tabu Search", "LB": "Lovebird", "GA0": "GA (UTS)"}
+    kartu([("Terbaik keseluruhan", pendek.get(juara, juara),
+            f"peringkat rata-rata {angka(rank.loc[juara].mean())}, juara di {menang[juara]} dari {len(sks)} skenario",
+            WARNA.get(juara)),
+           ("Paling cepat (S1)", pendek.get(tercepat, tercepat),
+            f"rata-rata {angka(s1.loc[tercepat, 'ev'], 0)} evaluasi sampai solusi terbaik" if s1 is not None else "",
+            WARNA.get(tercepat)),
+           ("Paling andal", pendek.get(stabil, stabil),
+            f"rata-rata {angka(np.mean([per[k].loc[stabil, 'capai'] for k in sks]), 1)}% ulangan capai Z* di semua skenario",
+            WARNA.get(stabil))])
+
+    # heatmap peringkat: baris algoritma (urut terbaik), kolom skenario
+    z = rank.loc[urut, sks].values
+    teks = [[f"#{int(rank.loc[a, k])}<br>Z = {angka(per[k].loc[a, 'Z'])}<br>capai Z* {angka(per[k].loc[a, 'capai'], 0)}%"
+             for k in sks] for a in urut]
+    fig = go.Figure(go.Heatmap(
+        z=z, x=[SK_PENDEK[k] for k in sks], y=[f"{NAMA.get(a, a)}  (rata-rata #{angka(rank.loc[a].mean())})" for a in urut],
+        text=teks, texttemplate="%{text}", textfont=dict(size=13), xgap=3, ygap=3,
+        colorscale=[[0, SLATE], [0.5, TEAL], [1, MINT]], zmin=1, zmax=len(algs), showscale=False,
+        hovertemplate="%{y}<br>%{x}<br>%{text}<extra></extra>"))
+    gaya(fig, height=110 + 70 * len(urut), title="Peringkat per skenario (1 = terbaik, makin gelap makin baik)")
+    fig.update_yaxes(autorange="reversed", showgrid=False)
+    fig.update_xaxes(side="top", showgrid=False)
+    fig.update_layout(margin=dict(l=10, r=10, t=90, b=10))
+    st.plotly_chart(fig, key="kesimpulan_heatmap", **W)
+
+    juara_sk = "; ".join(f"{k}: <b>{NAMA.get(per[k].index[0], per[k].index[0])}</b>" for k in sks)
+    kalimat = (f"<b>{NAMA.get(juara, juara)}</b> adalah algoritma terbaik secara keseluruhan dengan peringkat rata-rata "
+               f"{angka(rank.loc[juara].mean())} dan juara di {menang[juara]} dari {len(sks)} skenario.")
+    if seri:
+        kalimat += (" Peringkat rata-ratanya sama dengan " + ", ".join(f"<b>{NAMA.get(a, a)}</b> (juara di {menang[a]} skenario)"
+                    for a in seri) + ", jadi penentunya adalah jumlah skenario yang dimenangkan.")
+    kalimat += f"<br>Juara tiap skenario: {juara_sk}."
+    if "S1" in sks:
+        ok = [a for a in algs if per["S1"].loc[a, "capai"] > 0]
+        kalimat += (f"<br>Pada S1, {', '.join(NAMA.get(a, a) for a in ok)} sama-sama menemukan rute optimal yang sama "
+                    f"(Z {angka(bks_all['S1'])}); bedanya ada di kecepatan dan seberapa sering rute itu ditemukan, "
+                    "bukan di bentuk rutenya.")
+    catatan(kalimat)
+
+
 def perbandingan_rute(d_sk, bks, data, sk):
     algs = urut_alg(d_sk.algoritma.unique())
     # ---- 1. solusi terbaik tiap algoritma
@@ -485,6 +553,7 @@ if mode == "Hasil eksperimen":
             bagian("Pemeriksaan kendala")
             st.dataframe(vc.cek_kendala(sol, data), hide_index=True, **W)
     with tab[5]:
+        kesimpulan_algoritma(d_all, bks_all)
         perbandingan_rute(d_sk, bks, data, sk)
     with tab[6]:
         bagian("Unduh data", "Ringkasan keempat skenario dan semua ulangan dalam satu file Excel.")
