@@ -111,9 +111,9 @@ class TestTS(unittest.TestCase):
             with patch.object(runner, "ROOT", root):
                 runner.sinkronkan_hasil()
             self.assertEqual((root / "hasil/hasil_TS.xlsx").read_bytes(),
-                             (root / "hasil/hasil_alfan_tabu_search.xlsx").read_bytes())
+                             (root / "hasil/arsip/hasil_alfan_tabu_search.xlsx").read_bytes())
             self.assertEqual((root / "hasil/riwayat_TS.pkl").read_bytes(),
-                             (root / "hasil/riwayat_alfan_tabu_search.pkl").read_bytes())
+                             (root / "hasil/arsip/riwayat_alfan_tabu_search.pkl").read_bytes())
         import ts as bridge
         self.assertIs(bridge.run_ts, ts.run_ts)
         self.assertIs(bridge.PARAM_TERPILIH, ts.PARAM_TERPILIH)

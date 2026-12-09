@@ -97,9 +97,19 @@ def cek_file_hasil():
     import pandas as pd
     kolom = {"algoritma", "skenario", "seed", "Z", "rute", "eval_terbaik", "pelanggaran_toleransi", "waktu", "n_evals"}
     ada = []
+    pemilik = {}                                   # label algoritma -> file yang memuatnya
     for f in sorted(glob.glob("hasil/hasil_*.xlsx")):
         df = pd.read_excel(f)
         alg = Path(f).stem.replace("hasil_", "")
+        label = set(df["algoritma"].astype(str)) if "algoritma" in df else set()
+        if label != {alg}:
+            raise RuntimeError(f"{f} berisi label algoritma {sorted(label)}, padahal nama filenya untuk '{alg}'. "
+                               f"Dashboard membaca SEMUA hasil/hasil_*.xlsx, jadi label ganda membuat algoritma dihitung "
+                               f"dua kali. Simpan salinan/cadangan di hasil/arsip/, bukan di hasil/.")
+        for lb in label:
+            if lb in pemilik:
+                raise RuntimeError(f"Label '{lb}' ada di dua file: {pemilik[lb]} dan {f}. Simpan salah satunya di hasil/arsip/.")
+            pemilik[lb] = f
         kurang = kolom - set(df.columns)
         if kurang:
             raise RuntimeError(f"{f} kekurangan kolom {sorted(kurang)}. Buat ulang dengan jalankan_eksperimen.py.")

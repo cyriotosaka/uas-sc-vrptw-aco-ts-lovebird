@@ -15,8 +15,8 @@ GAMBAR = HASIL / "gambar"
 
 
 def main():
-    df = pd.read_excel(HASIL / "hasil_alfan_tabu_search.xlsx")
-    riwayat = pd.read_pickle(HASIL / "riwayat_alfan_tabu_search.pkl")
+    df = pd.read_excel(HASIL / "arsip" / "hasil_alfan_tabu_search.xlsx")
+    riwayat = pd.read_pickle(HASIL / "arsip" / "riwayat_alfan_tabu_search.pkl")
     if len(df) != 120 or df.duplicated(["skenario", "seed"]).any():
         raise ValueError("Hasil harus memuat 120 run TS unik")
     for sk, budget in {"S1": 40200, "S2a": 2000, "S2b": 5000, "S3": 40200}.items():
