@@ -306,7 +306,7 @@ def run_sm(d, sk, seed=None, params=None) -> dict:
 # Diisi dari hasil tuning_tbs.py (baris "PARAM_TBS[...] = ..." di akhir output). Satu baris per algoritma,
 # masing-masing diisi oleh penanggung jawabnya. Bila kunci belum ada, dipakai parameter terpilih studi kasus 1.
 PARAM_TBS = {
-    # "ACO": {...},   # Okky
+    "ACO": {"varian": "ACS+LS", "n_semut": 30, "beta": 3, "rho": 0.3, "q0": 0.5},   # Okky (tuning_tbs.py ACO)
     # "TS": {...},    # Alfan
     # "LB": {...},    # Hafidz
 }

@@ -31,7 +31,8 @@ def _kerja(arg):
     d = kt.instance(nama)
     r = run(d, kt.SKENARIO["S1"], seed, params)
     r.pop("_riwayat", None)
-    return {"konfigurasi": repr(params), **{f"p_{k}": v for k, v in params.items()}, "instance": nama, **r}
+    # kunci "param" ditaruh SETELAH **r karena hasil run_* juga punya kolom "konfigurasi" (label teks)
+    return {**{f"p_{k}": v for k, v in params.items()}, "instance": nama, **r, "param": repr(params)}
 
 
 def jalankan(alg, grid, opt):
@@ -46,7 +47,10 @@ def jalankan(alg, grid, opt):
 
 
 def ringkas(df):
-    r = df.groupby("konfigurasi", dropna=False).agg(
+    # gap dibulatkan: selisih ~1e-15 hanyalah galat pembulatan floating point, bukan beda kualitas.
+    # Tanpa pembulatan, konfigurasi yang sama-sama 100% mencapai optimum diurutkan secara acak.
+    df = df.assign(gap_opt=df["gap_opt"].round(6))
+    r = df.groupby("param", dropna=False).agg(
         gap_rata=("gap_opt", "mean"), gap_maks=("gap_opt", "max"), capai_opt=("capai_opt", "mean"),
         eval_terbaik_rata=("eval_terbaik", "mean"), waktu_rata=("waktu", "mean")).reset_index()
     r = r.sort_values(["gap_rata", "capai_opt", "eval_terbaik_rata"], ascending=[True, False, True])
@@ -63,9 +67,13 @@ if __name__ == "__main__":
     opt = tabel_optimum()["Z_opt"]
     if alg == "ACO":
         from tuning_aco import grid_tahap1
-        df1 = jalankan(alg, grid_tahap1(), opt)
+        if os.path.exists("hasil_tbs/_tuning_ACO_tahap1.pkl"):
+            df1 = pd.read_pickle("hasil_tbs/_tuning_ACO_tahap1.pkl")
+        else:
+            df1 = jalankan(alg, grid_tahap1(), opt)
+            df1.to_pickle("hasil_tbs/_tuning_ACO_tahap1.pkl")
         r1 = ringkas(df1)
-        terbaik = eval(r1.iloc[0]["konfigurasi"])
+        terbaik = eval(r1.iloc[0]["param"])
         print("Terbaik tahap 1:", terbaik, flush=True)
         df2 = jalankan(alg, [{**terbaik, "n_semut": m} for m in (10, 20, 30)], opt)
         r2 = ringkas(df2)
@@ -75,7 +83,7 @@ if __name__ == "__main__":
             df1.to_excel(xw, sheet_name="Tahap1_semua_ulangan", index=False)
             df2.to_excel(xw, sheet_name="Tahap2_semua_ulangan", index=False)
         print(r1.head(15).to_string(index=False)); print(r2.to_string(index=False))
-        print('PARAM_TBS["ACO"] =', eval(r2.iloc[0]["konfigurasi"]), "  # salin ke PARAM_TBS di kasus_tbs.py")
+        print('PARAM_TBS["ACO"] =', eval(r2.iloc[0]["param"]), "  # salin ke PARAM_TBS di kasus_tbs.py")
     else:
         modul = importlib.import_module(MODUL[alg][0])
         grid = getattr(modul, "GRID_TUNING", None)
@@ -89,4 +97,4 @@ if __name__ == "__main__":
             r.to_excel(xw, sheet_name="Ringkasan", index=False)
             df.to_excel(xw, sheet_name="Semua_ulangan", index=False)
         print(r.to_string(index=False))
-        print(f'PARAM_TBS["{alg}"] = {eval(r.iloc[0]["konfigurasi"])}   # salin ke PARAM_TBS di kasus_tbs.py')
+        print(f'PARAM_TBS["{alg}"] = {eval(r.iloc[0]["param"])}   # salin ke PARAM_TBS di kasus_tbs.py')

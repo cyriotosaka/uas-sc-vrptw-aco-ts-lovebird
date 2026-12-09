@@ -134,7 +134,7 @@ ax.grid(axis="y", color="#e6e6e6", lw=0.8)
 for x in (2000, 5000):
     ax.axvline(x, color="#bbbbbb", lw=0.8, ls=":")
     ax.text(x, ax.get_ylim()[1] * 0.97, f"{x:,}".replace(",", "."), ha="center", fontsize=8.5, color="#666666")
-ax.legend(frameon=False, fontsize=9, loc="upper right")
+ax.legend(frameon=False, fontsize=9, loc="center right", bbox_to_anchor=(1.0, 0.62))
 fig.tight_layout(); fig.savefig("hasil_tbs/gambar/konvergensi_tbs.png"); plt.close(fig)
 
 # ---- Gambar 2: persentase ulangan mencapai optimum per instance (heatmap), S2a ---------------
@@ -229,11 +229,24 @@ data = dict(
     sisa={n: kt.muatan_sisa(*n.split("-")) for n in kt.INSTANCE},
     paper={f"{b}_{m}": v for (b, m), v in kt.PAPER.items()},
     param={a: str(kt.param_tbs(a)[0]) + " | " + kt.param_tbs(a)[1] for a in ["ACO", "TS", "LB"] if a in algs},
+    jarak=kt.JARAK, param_aco=kt.param_tbs("ACO")[0], param_aco_sumber=kt.param_tbs("ACO")[1],
+    n_tuning=int(sum(len(v) for k, v in tun.items() if "semua" in k.lower())),
     tuning={k: v.drop(columns=[c for c in v.columns if c.startswith("_")], errors="ignore").head(60).to_dict("records")
             for k, v in tun.items() if "ringkasan" in k.lower() or "semut" in k.lower()},
 )
+def _bersih(o):
+    if isinstance(o, float) and o != o:
+        return None
+    if isinstance(o, dict):
+        return {k: _bersih(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_bersih(v) for v in o]
+    return o
+
+
+data = _bersih(json.loads(json.dumps(data, default=lambda o: o.item() if hasattr(o, "item") else str(o))))
 with open("hasil_tbs/data_laporan_tbs.json", "w", encoding="utf8") as f:
-    json.dump(data, f, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    json.dump(data, f, ensure_ascii=False, indent=1, allow_nan=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
 pd.set_option("display.width", 250)
 print(R.round(3).to_string(index=False))
 print(M.round(1).to_string(index=False))
