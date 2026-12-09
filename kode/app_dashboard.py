@@ -254,7 +254,9 @@ def perbandingan_rute(d_sk, bks, data, sk):
     ringkas_grup = "; ".join(f"<b>Solusi {k}</b>: {', '.join(v)}" for k, v in grup.items())
     bagian("Solusi terbaik tiap algoritma", "Satu baris per algoritma: ulangan dengan Z terkecil pada skenario ini. "
            "Huruf yang sama berarti rutenya identik.")
-    catatan(f"Ditemukan {len(grup)} solusi berbeda. {ringkas_grup}.")
+    catatan(f"Ditemukan {len(grup)} solusi berbeda. {ringkas_grup}.<br>Tabel ini hanya memuat <b>ulangan terbaik</b> tiap "
+            "algoritma, jadi algoritma yang pernah sekali saja menemukan rute optimal akan terlihat sama. Untuk melihat "
+            "<b>keandalan</b> (seberapa sering rute optimal ditemukan), lihat tabel <b>Rata-rata semua ulangan</b> di bawah.")
     fmt = {"Z": "{:.2f}", "Jarak (km)": "{:.1f}", "Biaya (CNY)": "{:.2f}", "C1 tetap": "{:.0f}", "C2 transportasi": "{:.2f}",
            "C3 denda": "{:.2f}", "Kepuasan (%)": "{:.1f}"}
     st.dataframe(tb.style.format(fmt), hide_index=True, **W)
