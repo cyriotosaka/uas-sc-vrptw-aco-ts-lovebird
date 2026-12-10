@@ -35,19 +35,44 @@ tidak punya jendela waktu.
 3. Laporan bagian ACO, data, model, baseline, dan perbandingan semua algoritma:
    `Laporan_Hasil_UAS_Kasus2_TBS_Bagian_Okky_ACO.docx`.
 
-### Alfan (Tabu Search)
+### Alfan (Tabu Search) — SELESAI
 1. `git pull` dulu, lalu dari folder `kode`:
    ```
    python tuning_tbs.py TS
    ```
    Grid-nya sama dengan tuning TS kasus 1 (tenure 3/5/7/10/15, variasi 2). Di baris terakhir output akan muncul
-   `PARAM_TBS["TS"] = {...}`. Salin isinya ke dict `PARAM_TBS` di `kode/kasus_tbs.py` (baris `# "TS"`).
+   `PARAM_TBS["TS"] = {...}`. Salin isinya ke dict `PARAM_TBS` di `kode/kasus_tbs.py`.
 2. `python jalankan_tbs.py TS` (menimpa hasil TS sementara yang dibuat Okky).
 3. `python analisis_tbs.py` (memperbarui tabel perbandingan dan uji statistik).
 4. Tulis bagian laporan kasus 2: 2.4 Tinjauan Tabu Search (boleh merujuk kasus 1), 3.5 Implementasi TS
    (cukup jelaskan bahwa kodenya sama dan yang berubah hanya parameter), 4.3 Hasil TS (tuning, S1, S2a, S2b,
    kelebihan/kekurangan), dan **4.5 uji statistik** (Friedman + Wilcoxon sudah dihitung di
    `data_laporan_tbs.json`, kunci `uji`).
+
+Tuning TBS (600 run) memilih **tenure 15, variasi 2**: gap rata-rata 0,012779%, capaian optimum
+98,3333%, dan rata-rata 3.147,3167 evaluasi ke solusi terbaik. Tenure 7 seri pada gap dan capaian,
+tetapi membutuhkan lebih banyak evaluasi ke solusi terbaik. Parameter kasus 1 tidak diubah.
+Eksperimen utama memakai 12 instance × 3 skenario × 30 seed = **1.080 run**.
+
+Untuk mereproduksi dari root repo tanpa mengubah Python sistem:
+```bash
+python3 -m venv --system-site-packages /tmp/hammerhead-ts-tbs-venv
+/tmp/hammerhead-ts-tbs-venv/bin/python -m pip install -r kode/requirements.txt
+cd kode
+/tmp/hammerhead-ts-tbs-venv/bin/python tuning_tbs.py TS
+# Tetapkan PARAM_TBS["TS"] dari peringkat pertama sebelum menjalankan eksperimen.
+/tmp/hammerhead-ts-tbs-venv/bin/python jalankan_tbs.py TS
+/tmp/hammerhead-ts-tbs-venv/bin/python analisis_tbs.py
+/tmp/hammerhead-ts-tbs-venv/bin/python analisis_tabu_search_alfan_kasus_2.py
+```
+
+Analisis khusus TS mengaudit kelengkapan tuning/run/seed, anggaran, rute dan riwayat sebelum menulis
+`kode/hasil_tbs/laporan_tabu_search_alfan_kasus_2.md` dan
+`kode/hasil_tbs/ringkasan_tabu_search_alfan_kasus_2.xlsx`. Bagian Alfan juga terintegrasi ke laporan DOCX
+kelompok. Hasil baru memakai Python 3.14.4, **11 proses** (`min(15, cpu_count − 1)` pada 12 CPU).
+Waktu dari sesi/perangkat lain bukan benchmark yang langsung sebanding; algoritma ACO/LB tidak
+dijalankan ulang. LB tetap memakai parameter kasus 1 sampai dikerjakan penanggung jawabnya.
+
 
 ### Hafidz (Lovebird)
 1. `git pull`, lalu `python tuning_tbs.py LB` (memakai `GRID_TUNING` di `lovebird.py`). Salin baris

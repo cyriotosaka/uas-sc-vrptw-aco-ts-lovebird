@@ -138,3 +138,9 @@ Langkah lengkap ada di [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md). Ringkas
 ## Studi kasus 2: TBS kelapa sawit (Yuliza dkk., 2025)
 
 Uji ulang ACO, TS, dan Lovebird pada 12 instance CVRP (2 blok × 14 TPH × 6 hari) dengan acuan optimum eksak. Pembagian tugas dan cara menjalankan: [PANDUAN_KASUS_TBS.md](PANDUAN_KASUS_TBS.md). Script: `kode/kasus_tbs.py`, `tuning_tbs.py`, `jalankan_tbs.py`, `analisis_tbs.py`; hasil di `kode/hasil_tbs/`.
+
+Bagian Alfan/TS kasus TBS selesai: tuning 600 run memilih tenure 15, variasi 2; eksperimen utama
+1.080 run dan audit rute/riwayat tersedia pada
+[`laporan_tabu_search_alfan_kasus_2.md`](kode/hasil_tbs/laporan_tabu_search_alfan_kasus_2.md).
+Reproduksi dan batas perbandingan runtime dijelaskan di panduan TBS. Laporan Word kelompok telah
+diperbarui untuk hasil TS; bagian Lovebird tetap menunggu penanggung jawabnya.
