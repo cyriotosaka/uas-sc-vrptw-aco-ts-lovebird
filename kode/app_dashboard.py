@@ -157,15 +157,12 @@ def _jalan_cocok(jalan, data):
     return all(abs(x - data.lon[i]) < 1e-6 and abs(y - data.lat[i]) < 1e-6 for i, (x, y) in enumerate(jalan["koordinat"]))
 
 
-def peta_rute(rute, data, judul, kunci="peta"):
+GAYA_PETA = {"Terang": "carto-positron", "Jalan (OSM)": "open-street-map", "Gelap": "carto-darkmatter"}
+
+
+def buat_peta(rute, data, pakai_jalan, style, judul, tinggi=620, legenda=True, kecil=False):
+    """Gambar rute di atas peta. Mengembalikan (figure, total km lewat jalan)."""
     jalan = muat_jalan()
-    ada_jalan = _jalan_cocok(jalan, data)
-    pilihan = ["Jalan asli (OpenStreetMap)", "Garis lurus"] if ada_jalan else ["Garis lurus"]
-    c1, c2 = st.columns([2, 1])
-    tampilan = c1.radio("Tampilan rute", pilihan, horizontal=True, key=f"{kunci}_gaya")
-    latar = c2.selectbox("Peta dasar", ["Terang", "Jalan (OSM)", "Gelap"], key=f"{kunci}_latar")
-    style = {"Terang": "carto-positron", "Jalan (OSM)": "open-street-map", "Gelap": "carto-darkmatter"}[latar]
-    pakai_jalan = tampilan.startswith("Jalan")
     baru = hasattr(go, "Scattermap")                      # plotly >= 5.24 (MapLibre, tanpa token)
     Peta = go.Scattermap if baru else go.Scattermapbox
     fig = go.Figure()
@@ -182,28 +179,48 @@ def peta_rute(rute, data, judul, kunci="peta"):
         else:
             lon, lat = list(data.lon[t]), list(data.lat[t])
         fig.add_trace(Peta(lon=lon, lat=lat, mode="lines", name=f"K{i + 1}: " + "-".join(map(str, t)),
-                           line=dict(width=4, color=WARNA_RUTE[i % 8]), hoverinfo="name"))
+                           line=dict(width=3 if kecil else 4, color=WARNA_RUTE[i % len(WARNA_RUTE)]), hoverinfo="name"))
     n = data.n_pel
+    uk = 11 if kecil else 14
     fig.add_trace(Peta(lon=list(data.lon[1:]), lat=list(data.lat[1:]), mode="markers+text", showlegend=False,
                        text=[str(i) for i in range(1, n + 1)], textposition="top right",
-                       textfont=dict(size=14, color=NAVY), name="Pelanggan",
-                       marker=dict(size=13, color=NAVY),
+                       textfont=dict(size=uk, color=NAVY), name="Pelanggan",
+                       marker=dict(size=9 if kecil else 13, color=NAVY),
                        customdata=np.stack([data.q[1:], data.e[1:], data.l[1:]], axis=1),
                        hovertemplate="Pelanggan %{text}<br>Permintaan %{customdata[0]:.2f} t"
                                      "<br>Jendela %{customdata[1]:.1f}–%{customdata[2]:.1f} jam<extra></extra>"))
-    fig.add_trace(Peta(lon=[data.lon[0]], lat=[data.lat[0]], mode="markers+text", text=["Depot"], showlegend=False,
-                       textposition="bottom right", textfont=dict(size=14, color="#C2414B"), name="Depot",
-                       marker=dict(size=20, color="#C2414B"), hovertemplate="Depot (perkiraan dari Gambar 11 paper)<extra></extra>"))
+    fig.add_trace(Peta(lon=[data.lon[0]], lat=[data.lat[0]], mode="markers" + ("" if kecil else "+text"), text=["Depot"],
+                       showlegend=False, textposition="bottom right", textfont=dict(size=uk, color="#C2414B"), name="Depot",
+                       marker=dict(size=14 if kecil else 20, color="#C2414B"),
+                       hovertemplate="Depot (perkiraan dari Gambar 11 paper)<extra></extra>"))
     pusat = dict(lat=float(np.mean(data.lat)), lon=float(np.mean(data.lon)))
     rentang = max(np.ptp(data.lat), np.ptp(data.lon) * np.cos(np.radians(pusat["lat"])))
-    zoom = float(np.clip(np.log2(360 / max(rentang, 1e-3)) - 1.3, 3, 16))
+    zoom = float(np.clip(np.log2(360 / max(rentang, 1e-3)) - (2.25 if kecil else 1.3), 3, 16))
     peta_cfg = dict(style=style, center=pusat, zoom=zoom)
-    gaya(fig, height=620, title=judul, legend=dict(title="Kendaraan dan urutan kunjungan", bgcolor="rgba(255,255,255,0.9)",
-                                                                    x=0.01, y=0.99, xanchor="left", yanchor="top"))
+    gaya(fig, height=tinggi, title=judul, showlegend=legenda,
+         legend=dict(title="Kendaraan dan urutan kunjungan", bgcolor="rgba(255,255,255,0.9)",
+                     x=0.01, y=0.99, xanchor="left", yanchor="top"))
+    if kecil:
+        fig.update_layout(margin=dict(l=4, r=4, t=44, b=4), title=dict(font=dict(size=13)))
     if baru:
         fig.update_layout(map=peta_cfg)
     else:
         fig.update_layout(mapbox=peta_cfg)
+    return fig, km_jalan
+
+
+def pilih_tampilan_peta(data, kunci):
+    """Radio tampilan rute + pilihan peta dasar. Mengembalikan (pakai_jalan, style)."""
+    pilihan = ["Jalan asli (OpenStreetMap)", "Garis lurus"] if _jalan_cocok(muat_jalan(), data) else ["Garis lurus"]
+    c1, c2 = st.columns([2, 1])
+    tampilan = c1.radio("Tampilan rute", pilihan, horizontal=True, key=f"{kunci}_gaya")
+    latar = c2.selectbox("Peta dasar", list(GAYA_PETA), key=f"{kunci}_latar")
+    return tampilan.startswith("Jalan"), GAYA_PETA[latar]
+
+
+def peta_rute(rute, data, judul, kunci="peta"):
+    pakai_jalan, style = pilih_tampilan_peta(data, kunci)
+    fig, km_jalan = buat_peta(rute, data, pakai_jalan, style, judul)
     st.plotly_chart(fig, key=f"{kunci}_fig", **W)
     if pakai_jalan:
         catatan(f"Rute mengikuti jalan OpenStreetMap, total ±{angka(km_jalan, 1)} km lewat jalan. Ini hanya gambaran: biaya dan Z "
@@ -211,6 +228,136 @@ def peta_rute(rute, data, judul, kunci="peta"):
                 "dari dan ke depot bisa terlihat memutar.")
     else:
         st.caption("Garis lurus antartitik, bukan jalur jalan sebenarnya.")
+
+
+def rute_baku(teks):
+    """Urutan kendaraan disamakan (diurutkan), supaya solusi yang sama tertulis dan berwarna sama."""
+    return sorted(parse_rute(teks))
+
+
+def peringkat_skenario(d, bks):
+    """Peringkat algoritma pada satu skenario: Z rata-rata, lalu % capai Z*, lalu evaluasi ke solusi terbaik."""
+    t = d.groupby("algoritma").agg(Z=("Z", "mean"), capai=("Z", lambda z: 100 * (z < bks + 1e-6).mean()),
+                                   ev=("eval_terbaik", "mean"), waktu=("waktu", "mean"))
+    t = t.sort_values(["Z", "capai", "ev"], ascending=[True, False, True])
+    t["peringkat"] = range(1, len(t) + 1)
+    return t
+
+
+def kesimpulan_algoritma(d_all, bks_all):
+    algs = [a for a in urut_alg(d_all.algoritma.unique()) if a != "G0" and not a.startswith("ACO-")]
+    d = d_all[d_all.algoritma.isin(algs)]
+    sks = [k for k in uc.SKENARIO if k in set(d.skenario)]
+    per = {k: peringkat_skenario(d[d.skenario == k], bks_all[k]) for k in sks}
+    rank = pd.DataFrame({k: per[k]["peringkat"] for k in sks}).loc[algs]
+    menang = {a: sum(per[k].index[0] == a for k in sks) for a in algs}
+    gap = {a: np.mean([100 * (per[k].loc[a, "Z"] - bks_all[k]) / bks_all[k] for k in sks]) for a in algs}
+    urut = sorted(algs, key=lambda a: (rank.loc[a].mean(), -menang[a], gap[a]))
+    juara = urut[0]
+    seri = [a for a in urut[1:] if np.isclose(rank.loc[a].mean(), rank.loc[juara].mean())]
+
+    bagian("Kesimpulan: algoritma terbaik",
+           "Peringkat tiap skenario disusun dari Z rata-rata 30 ulangan, lalu persentase ulangan yang mencapai Z*, lalu "
+           "jumlah evaluasi sampai solusi terbaik. Greedy dan varian ACO tidak ikut diperingkat.")
+    s1 = per.get("S1")
+    tercepat = s1["ev"].idxmin() if s1 is not None else juara
+    stabil = max(algs, key=lambda a: (np.mean([per[k].loc[a, "capai"] for k in sks]), -rank.loc[a].mean()))
+    pendek = {"ACO": "ACO", "TS": "Tabu Search", "LB": "Lovebird", "GA0": "GA (UTS)"}
+    kartu([("Terbaik keseluruhan", pendek.get(juara, juara),
+            f"peringkat rata-rata {angka(rank.loc[juara].mean())}, juara di {menang[juara]} dari {len(sks)} skenario",
+            WARNA.get(juara)),
+           ("Paling cepat (S1)", pendek.get(tercepat, tercepat),
+            f"rata-rata {angka(s1.loc[tercepat, 'ev'], 0)} evaluasi sampai solusi terbaik" if s1 is not None else "",
+            WARNA.get(tercepat)),
+           ("Paling andal", pendek.get(stabil, stabil),
+            f"rata-rata {angka(np.mean([per[k].loc[stabil, 'capai'] for k in sks]), 1)}% ulangan capai Z* di semua skenario",
+            WARNA.get(stabil))])
+
+    # heatmap peringkat: baris algoritma (urut terbaik), kolom skenario
+    z = rank.loc[urut, sks].values
+    teks = [[f"#{int(rank.loc[a, k])}<br>Z = {angka(per[k].loc[a, 'Z'])}<br>capai Z* {angka(per[k].loc[a, 'capai'], 0)}%"
+             for k in sks] for a in urut]
+    fig = go.Figure(go.Heatmap(
+        z=z, x=[SK_PENDEK[k] for k in sks], y=[f"{NAMA.get(a, a)}  (rata-rata #{angka(rank.loc[a].mean())})" for a in urut],
+        text=teks, texttemplate="%{text}", textfont=dict(size=13), xgap=3, ygap=3,
+        colorscale=[[0, SLATE], [0.5, TEAL], [1, MINT]], zmin=1, zmax=len(algs), showscale=False,
+        hovertemplate="%{y}<br>%{x}<br>%{text}<extra></extra>"))
+    gaya(fig, height=110 + 70 * len(urut), title="Peringkat per skenario (1 = terbaik, makin gelap makin baik)")
+    fig.update_yaxes(autorange="reversed", showgrid=False)
+    fig.update_xaxes(side="top", showgrid=False)
+    fig.update_layout(margin=dict(l=10, r=10, t=90, b=10))
+    st.plotly_chart(fig, key="kesimpulan_heatmap", **W)
+
+    juara_sk = "; ".join(f"{k}: <b>{NAMA.get(per[k].index[0], per[k].index[0])}</b>" for k in sks)
+    kalimat = (f"<b>{NAMA.get(juara, juara)}</b> adalah algoritma terbaik secara keseluruhan dengan peringkat rata-rata "
+               f"{angka(rank.loc[juara].mean())} dan juara di {menang[juara]} dari {len(sks)} skenario.")
+    if seri:
+        kalimat += (" Peringkat rata-ratanya sama dengan " + ", ".join(f"<b>{NAMA.get(a, a)}</b> (juara di {menang[a]} skenario)"
+                    for a in seri) + ", jadi penentunya adalah jumlah skenario yang dimenangkan.")
+    kalimat += f"<br>Juara tiap skenario: {juara_sk}."
+    if "S1" in sks:
+        ok = [a for a in algs if per["S1"].loc[a, "capai"] > 0]
+        kalimat += (f"<br>Pada S1, {', '.join(NAMA.get(a, a) for a in ok)} sama-sama menemukan rute optimal yang sama "
+                    f"(Z {angka(bks_all['S1'])}); bedanya ada di kecepatan dan seberapa sering rute itu ditemukan, "
+                    "bukan di bentuk rutenya.")
+    catatan(kalimat)
+
+
+def perbandingan_rute(d_sk, bks, data, sk):
+    algs = urut_alg(d_sk.algoritma.unique())
+    # ---- 1. solusi terbaik tiap algoritma
+    terbaik = {a: d_sk[d_sk.algoritma == a].sort_values("Z").iloc[0] for a in algs}
+    kode_solusi, baris = {}, []
+    for a in algs:
+        r = terbaik[a]
+        kunci = " | ".join("0-" + "-".join(map(str, x)) + "-0" for x in rute_baku(r["rute"]))
+        kode_solusi.setdefault(kunci, chr(ord("A") + len(kode_solusi)))
+        baris.append({"Algoritma": NAMA.get(a, a), "Solusi": kode_solusi[kunci], "Z": r["Z"],
+                      "Kendaraan": int(r["kendaraan"]), "Jarak (km)": r["jarak"], "Biaya (CNY)": r["biaya"],
+                      "C1 tetap": r["C1"], "C2 transportasi": r["C2"], "C3 denda": r["C3"],
+                      "Kepuasan (%)": r["kepuasan"], "Di luar jendela optimal": int(r["luar_jendela_optimal"]),
+                      "Rute (urutan kendaraan disamakan)": kunci})
+    tb = pd.DataFrame(baris)
+    grup = tb.groupby("Solusi")["Algoritma"].apply(list)
+    ringkas_grup = "; ".join(f"<b>Solusi {k}</b>: {', '.join(v)}" for k, v in grup.items())
+    bagian("Solusi terbaik tiap algoritma", "Satu baris per algoritma: ulangan dengan Z terkecil pada skenario ini. "
+           "Huruf yang sama berarti rutenya identik.")
+    catatan(f"Ditemukan {len(grup)} solusi berbeda. {ringkas_grup}.<br>Tabel ini hanya memuat <b>ulangan terbaik</b> tiap "
+            "algoritma, jadi algoritma yang pernah sekali saja menemukan rute optimal akan terlihat sama. Untuk melihat "
+            "<b>keandalan</b> (seberapa sering rute optimal ditemukan), lihat tabel <b>Rata-rata semua ulangan</b> di bawah.")
+    fmt = {"Z": "{:.2f}", "Jarak (km)": "{:.1f}", "Biaya (CNY)": "{:.2f}", "C1 tetap": "{:.0f}", "C2 transportasi": "{:.2f}",
+           "C3 denda": "{:.2f}", "Kepuasan (%)": "{:.1f}"}
+    st.dataframe(tb.style.format(fmt), hide_index=True, **W)
+
+    # ---- 2. peta berjajar
+    bagian("Bentuk rute berdampingan", "Urutan kendaraan disamakan, jadi rute yang identik tampil dengan warna yang sama.")
+    pakai_jalan, style = pilih_tampilan_peta(data, f"banding_{sk}")
+    kolom = st.columns(3)
+    for i, a in enumerate(algs):
+        r = terbaik[a]
+        fig, _ = buat_peta(rute_baku(r["rute"]), data, pakai_jalan, style, tinggi=360, legenda=False, kecil=True,
+                           judul=f"{NAMA.get(a, a)} · Solusi {tb.loc[i, 'Solusi']}<br><sup>{angka(r['jarak'], 1)} km · "
+                                 f"{angka(r['biaya'])} CNY · kepuasan {angka(r['kepuasan'], 1)}%</sup>")
+        with kolom[i % 3]:
+            st.plotly_chart(fig, key=f"banding_{sk}_{a}", **W)
+
+    # ---- 3. rata-rata 30 ulangan
+    bagian("Rata-rata semua ulangan", "Menunjukkan seberapa sering tiap algoritma berakhir di rute yang lebih buruk.")
+    d2 = d_sk.assign(_solusi=d_sk["rute"].map(lambda t: str(rute_baku(t))))
+    rata = []
+    for a in algs:
+        g = d2[d2.algoritma == a]
+        rata.append({"Algoritma": NAMA.get(a, a), "Ulangan": len(g), "Solusi berbeda": g["_solusi"].nunique(),
+                     "Capai Z* (%)": 100 * (g["Z"] < bks + 1e-6).mean(), "Jarak (km)": g["jarak"].mean(),
+                     "Biaya (CNY)": g["biaya"].mean(), "C3 denda": g["C3"].mean(), "Kepuasan (%)": g["kepuasan"].mean(),
+                     "Di luar jendela optimal": g["luar_jendela_optimal"].mean(),
+                     "Pelanggaran jendela toleransi": g["pelanggaran_toleransi"].mean()})
+    st.dataframe(pd.DataFrame(rata).style.format({"Capai Z* (%)": "{:.1f}", "Jarak (km)": "{:.2f}", "Biaya (CNY)": "{:.2f}",
+                                                  "C3 denda": "{:.2f}", "Kepuasan (%)": "{:.2f}",
+                                                  "Di luar jendela optimal": "{:.2f}", "Pelanggaran jendela toleransi": "{:.2f}"}),
+                 hide_index=True, **W)
+    st.caption("Jarak dan biaya dihitung dari matriks jarak Tabel 5 paper. Solusi berbeda dihitung setelah urutan kendaraan "
+               "disamakan.")
 
 
 def kurva_konvergensi(riwayat_list, grid):
@@ -358,7 +505,8 @@ if mode == "Hasil eksperimen":
         catatan("Hasil " + " dan ".join(NAMA[a] for a in belum) + " belum masuk. Begitu <code>hasil_TS.xlsx</code> atau "
                 "<code>hasil_LB.xlsx</code> ada di folder <code>kode/hasil/</code>, algoritmanya tampil di semua tab.")
 
-    tab = st.tabs(["Ringkasan", "Sebaran hasil", "Konvergensi", "Antar-skenario", "Peta rute", "Unduh data"])
+    tab = st.tabs(["Ringkasan", "Sebaran hasil", "Konvergensi", "Antar-skenario", "Peta rute", "Perbandingan rute",
+                   "Unduh data"])
     with tab[0]:
         bagian(SK_LABEL[sk], "Capai Z* = persentase ulangan yang mencapai Z terbaik yang diketahui. Evaluasi ke solusi terbaik = "
                              "rata-rata evaluasi saat solusi terbaik pertama kali ditemukan.")
@@ -405,6 +553,9 @@ if mode == "Hasil eksperimen":
             bagian("Pemeriksaan kendala")
             st.dataframe(vc.cek_kendala(sol, data), hide_index=True, **W)
     with tab[5]:
+        kesimpulan_algoritma(d_all, bks_all)
+        perbandingan_rute(d_sk, bks, data, sk)
+    with tab[6]:
         bagian("Unduh data", "Ringkasan keempat skenario dan semua ulangan dalam satu file Excel.")
         buf = io.BytesIO()
         with pd.ExcelWriter(buf, engine="openpyxl") as w:

@@ -26,6 +26,7 @@ Mode ini membaca semua `kode/hasil/hasil_*.xlsx` dan `riwayat_*.pkl`, jadi angka
 | Konvergensi | Gap rata-rata terhadap Z\* (%) vs jumlah evaluasi (skala log) |
 | Antar-skenario | Z rata-rata dan % capai Z\* untuk semua skenario sekaligus |
 | Peta rute terbaik | Peta asli Dalian dengan rute **mengikuti jalan** (OpenStreetMap) atau garis lurus, plus tabel rute dan cek kendala |
+| Perbandingan rute | Kesimpulan otomatis algoritma terbaik (peringkat per skenario dalam heatmap, terbaik keseluruhan, tercepat, paling andal), lalu solusi terbaik semua algoritma berdampingan (jarak, biaya, C1–C3, kepuasan), label solusi identik (A, B, ...), peta kecil berjajar, dan rata-rata 30 ulangan. Bahan bagian 4.6 |
 | Unduh | Excel ringkasan semua skenario dan semua ulangan |
 
 - Z\* dihitung otomatis sebagai Z terkecil dari **semua** algoritma. Kalau TS/LB menemukan Z lebih kecil, semua tabel ikut menyesuaikan.

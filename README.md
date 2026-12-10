@@ -134,3 +134,7 @@ Langkah lengkap ada di [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md). Ringkas
 2. Kerjakan di branch sendiri: `git checkout -b alfan-ts` atau `git checkout -b hafidz-lovebird`.
 3. Commit kode dan `kode/hasil/hasil_<ALG>.xlsx`, push, lalu buat Pull Request ke `main`.
 4. **Laporan .docx tidak bisa di-merge otomatis.** Kirim isi bagianmu ke Okky (atau edit bergantian dan beri tahu di grup) supaya tidak bentrok.
+
+## Studi kasus 2: TBS kelapa sawit (Yuliza dkk., 2025)
+
+Uji ulang ACO, TS, dan Lovebird pada 12 instance CVRP (2 blok × 14 TPH × 6 hari) dengan acuan optimum eksak. Pembagian tugas dan cara menjalankan: [PANDUAN_KASUS_TBS.md](PANDUAN_KASUS_TBS.md). Script: `kode/kasus_tbs.py`, `tuning_tbs.py`, `jalankan_tbs.py`, `analisis_tbs.py`; hasil di `kode/hasil_tbs/`.
