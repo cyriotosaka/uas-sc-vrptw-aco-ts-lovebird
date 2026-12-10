@@ -308,7 +308,18 @@ def run_sm(d, sk, seed=None, params=None) -> dict:
 PARAM_TBS = {
     "ACO": {"varian": "ACS+LS", "n_semut": 30, "beta": 3, "rho": 0.3, "q0": 0.5},   # Okky (tuning_tbs.py ACO)
     # "TS": {...},    # Alfan
-    # "LB": {...},    # Hafidz
+    "LB": {
+        "population": 40,
+        "max_loop": 20,
+        "elite": 2,
+        "p_neighborhood": 0.9,
+        "operators": (
+            "swap_two",
+            "flip",
+            "interchange",
+            "slide"
+        )
+    },
 }
 
 
