@@ -1,6 +1,6 @@
 {
  "sistem": {
-  "python": "3.11.9"
+  "python": "3.14.4"
  },
  "ringkasan": [
   {
@@ -322,16 +322,16 @@
    "algoritma": "TS",
    "skenario": "S1",
    "n": 360.0,
-   "gap_rata": 0.012623673222706954,
-   "gap_sd": 0.09176211240411218,
+   "gap_rata": 0.00851912271162125,
+   "gap_sd": 0.0804810999611037,
    "gap_maks": 0.7667210440456844,
-   "capai_opt": 97.22222222222221,
-   "inst_selalu_opt": 9.0,
+   "capai_opt": 98.88888888888889,
+   "inst_selalu_opt": 11.0,
    "kendaraan_lebih": 0.0,
-   "eval_terbaik_rata": 3598.1722222222224,
-   "eval_terbaik_median": 1329.5,
-   "waktu_rata": 3.784690239446031,
-   "jarak_total_rata": 7366.626666666665
+   "eval_terbaik_rata": 3238.8305555555557,
+   "eval_terbaik_median": 1367.5,
+   "waktu_rata": 2.454352208569443,
+   "jarak_total_rata": 7366.326666666669
   },
   {
    "algoritma": "TS",
@@ -345,23 +345,23 @@
    "kendaraan_lebih": 0.05277777777777778,
    "eval_terbaik_rata": 1161.0805555555555,
    "eval_terbaik_median": 1078.5,
-   "waktu_rata": 0.19187082388768129,
+   "waktu_rata": 0.13037863731389462,
    "jarak_total_rata": 7413.913333333335
   },
   {
    "algoritma": "TS",
    "skenario": "S2b",
    "n": 360.0,
-   "gap_rata": 0.335289016475322,
-   "gap_sd": 1.7192360323754843,
+   "gap_rata": 0.3049280730087969,
+   "gap_sd": 1.6243930318591355,
    "gap_maks": 10.9754111708191,
-   "capai_opt": 78.88888888888889,
+   "capai_opt": 79.44444444444444,
    "inst_selalu_opt": 3.0,
-   "kendaraan_lebih": 0.025,
-   "eval_terbaik_rata": 1520.525,
-   "eval_terbaik_median": 1264.0,
-   "waktu_rata": 0.4815939141671859,
-   "jarak_total_rata": 7390.3166666666675
+   "kendaraan_lebih": 0.022222222222222223,
+   "eval_terbaik_rata": 1556.8027777777777,
+   "eval_terbaik_median": 1265.5,
+   "waktu_rata": 0.3048179124722196,
+   "jarak_total_rata": 7388.093333333334
   }
  ],
  "per_instance": [
@@ -3651,7 +3651,7 @@
    "Z_terburuk": 528.9000000000001,
    "capai_opt": 100.0,
    "gap_rata": 4.298991783763132e-15,
-   "eval_terbaik_rata": 2129.3333333333335,
+   "eval_terbaik_rata": 2047.1333333333334,
    "kendaraan_terbaik": 7
   },
   {
@@ -3659,12 +3659,12 @@
    "skenario": "S1",
    "instance": "P-Kamis",
    "Z_rata": 679.1,
-   "Z_sd": 5.971125249731019e-14,
+   "Z_sd": 6.333334733098531e-14,
    "Z_terbaik": 679.0999999999999,
    "Z_terburuk": 679.1000000000001,
    "capai_opt": 100.0,
-   "gap_rata": 1.1160539706632902e-15,
-   "eval_terbaik_rata": 1280.8666666666666,
+   "gap_rata": 5.580269853316451e-16,
+   "eval_terbaik_rata": 1372.9666666666667,
    "kendaraan_terbaik": 9
   },
   {
@@ -3684,13 +3684,13 @@
    "algoritma": "TS",
    "skenario": "S1",
    "instance": "P-Sabtu",
-   "Z_rata": 604.5300000000001,
-   "Z_sd": 0.39666714961818356,
-   "Z_terbaik": 604.3999999999999,
-   "Z_terburuk": 605.7,
-   "capai_opt": 90.0,
-   "gap_rata": 0.021508934480479514,
-   "eval_terbaik_rata": 4933.133333333333,
+   "Z_rata": 604.4,
+   "Z_sd": 5.971125249731019e-14,
+   "Z_terbaik": 604.4,
+   "Z_terburuk": 604.4000000000001,
+   "capai_opt": 100.0,
+   "gap_rata": 5.015964602762675e-15,
+   "eval_terbaik_rata": 6364.033333333334,
    "kendaraan_terbaik": 8
   },
   {
@@ -3703,7 +3703,7 @@
    "Z_terburuk": 679.8000000000001,
    "capai_opt": 100.0,
    "gap_rata": 3.3447142607124454e-15,
-   "eval_terbaik_rata": 1453.4666666666667,
+   "eval_terbaik_rata": 1368.5666666666666,
    "kendaraan_terbaik": 9
   },
   {
@@ -3723,26 +3723,26 @@
    "algoritma": "TS",
    "skenario": "S1",
    "instance": "Q-Jumat",
-   "Z_rata": 609.3133333333334,
-   "Z_sd": 0.05074162634049097,
+   "Z_rata": 609.3,
+   "Z_sd": 7.313105026044888e-14,
    "Z_terbaik": 609.3,
-   "Z_terburuk": 609.5,
-   "capai_opt": 93.33333333333333,
-   "gap_rata": 0.0021883035177052436,
-   "eval_terbaik_rata": 8688.466666666667,
+   "Z_terburuk": 609.3000000000001,
+   "capai_opt": 100.0,
+   "gap_rata": 7.463439207064896e-15,
+   "eval_terbaik_rata": 4822.433333333333,
    "kendaraan_terbaik": 8
   },
   {
    "algoritma": "TS",
    "skenario": "S1",
    "instance": "Q-Kamis",
-   "Z_rata": 613.7833333333333,
-   "Z_sd": 1.781530402410446,
+   "Z_rata": 613.6266666666667,
+   "Z_sd": 1.6250057471162909,
    "Z_terbaik": 613.0,
    "Z_terburuk": 617.7,
-   "capai_opt": 83.33333333333334,
-   "gap_rata": 0.12778684067428012,
-   "eval_terbaik_rata": 4360.9,
+   "capai_opt": 86.66666666666667,
+   "gap_rata": 0.10222947253942397,
+   "eval_terbaik_rata": 4826.266666666666,
    "kendaraan_terbaik": 8
   },
   {
@@ -3750,12 +3750,12 @@
    "skenario": "S1",
    "instance": "Q-Rabu",
    "Z_rata": 682.7,
-   "Z_sd": 7.611721041621265e-14,
+   "Z_sd": 6.675920980281984e-14,
    "Z_terbaik": 682.6999999999999,
    "Z_terburuk": 682.7000000000002,
    "capai_opt": 100.0,
-   "gap_rata": -3.885590860071832e-15,
-   "eval_terbaik_rata": 4449.733333333334,
+   "gap_rata": -2.2203376343267614e-15,
+   "eval_terbaik_rata": 3470.733333333333,
    "kendaraan_terbaik": 9
   },
   {
@@ -3763,12 +3763,12 @@
    "skenario": "S1",
    "instance": "Q-Sabtu",
    "Z_rata": 608.6,
-   "Z_sd": 9.901991014787489e-14,
+   "Z_sd": 1.0764599130061454e-13,
    "Z_terbaik": 608.5999999999999,
    "Z_terburuk": 608.6000000000001,
    "capai_opt": 100.0,
-   "gap_rata": -5.6040176333363124e-15,
-   "eval_terbaik_rata": 2165.266666666667,
+   "gap_rata": -4.358680381483799e-15,
+   "eval_terbaik_rata": 2106.866666666667,
    "kendaraan_terbaik": 8
   },
   {
@@ -3776,12 +3776,12 @@
    "skenario": "S1",
    "instance": "Q-Selasa",
    "Z_rata": 538.8,
-   "Z_sd": 9.901991014787489e-14,
+   "Z_sd": 6.333334733098531e-14,
    "Z_terbaik": 538.8,
    "Z_terburuk": 538.8000000000001,
    "capai_opt": 100.0,
-   "gap_rata": 5.626668533611285e-15,
-   "eval_terbaik_rata": 5576.7,
+   "gap_rata": 6.330002100312696e-15,
+   "eval_terbaik_rata": 4666.0,
    "kendaraan_terbaik": 7
   },
   {
@@ -3789,12 +3789,12 @@
    "skenario": "S1",
    "instance": "Q-Senin",
    "Z_rata": 614.1,
-   "Z_sd": 1.2666669466197063e-13,
+   "Z_sd": 1.3517709711092836e-13,
    "Z_terbaik": 614.0999999999999,
    "Z_terburuk": 614.1000000000001,
    "capai_opt": 100.0,
-   "gap_rata": 2.468367534530012e-15,
-   "eval_terbaik_rata": 5766.633333333333,
+   "gap_rata": -6.17091883632503e-16,
+   "eval_terbaik_rata": 5447.4,
    "kendaraan_terbaik": 8
   },
   {
@@ -3957,26 +3957,26 @@
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "P-Jumat",
-   "Z_rata": 528.9866666666667,
-   "Z_sd": 0.43844028676375346,
+   "Z_rata": 528.94,
+   "Z_sd": 0.21908902300208083,
    "Z_terbaik": 528.9,
-   "Z_terburuk": 531.3000000000001,
-   "capai_opt": 93.33333333333333,
-   "gap_rata": 0.016386210373736807,
-   "eval_terbaik_rata": 1928.0333333333333,
+   "Z_terburuk": 530.1,
+   "capai_opt": 96.66666666666667,
+   "gap_rata": 0.007562866326342269,
+   "eval_terbaik_rata": 2028.1333333333334,
    "kendaraan_terbaik": 7
   },
   {
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "P-Kamis",
-   "Z_rata": 679.1,
-   "Z_sd": 5.971125249731019e-14,
+   "Z_rata": 679.11,
+   "Z_sd": 0.054772255750511194,
    "Z_terbaik": 679.0999999999999,
-   "Z_terburuk": 679.1000000000001,
-   "capai_opt": 100.0,
-   "gap_rata": 1.1160539706632902e-15,
-   "eval_terbaik_rata": 1280.8666666666666,
+   "Z_terburuk": 679.4,
+   "capai_opt": 96.66666666666667,
+   "gap_rata": 0.0014725371815647273,
+   "eval_terbaik_rata": 1220.4666666666667,
    "kendaraan_terbaik": 9
   },
   {
@@ -3996,26 +3996,26 @@
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "P-Sabtu",
-   "Z_rata": 604.92,
-   "Z_sd": 0.6477547428591635,
+   "Z_rata": 604.9633333333334,
+   "Z_sd": 0.6552090128918404,
    "Z_terbaik": 604.4,
    "Z_terburuk": 605.7,
-   "capai_opt": 60.0,
-   "gap_rata": 0.08603573792191054,
-   "eval_terbaik_rata": 1826.5333333333333,
+   "capai_opt": 56.666666666666664,
+   "gap_rata": 0.09320538274873642,
+   "eval_terbaik_rata": 1780.3,
    "kendaraan_terbaik": 8
   },
   {
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "P-Selasa",
-   "Z_rata": 679.8066666666667,
-   "Z_sd": 0.03651483716701788,
+   "Z_rata": 679.8,
+   "Z_sd": 4.7205889958229345e-14,
    "Z_terbaik": 679.8,
-   "Z_terburuk": 680.0,
-   "capai_opt": 96.66666666666667,
-   "gap_rata": 0.0009806805923346454,
-   "eval_terbaik_rata": 1286.6,
+   "Z_terburuk": 679.8000000000001,
+   "capai_opt": 100.0,
+   "gap_rata": 3.3447142607124454e-15,
+   "eval_terbaik_rata": 1368.5666666666666,
    "kendaraan_terbaik": 9
   },
   {
@@ -4035,26 +4035,26 @@
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "Q-Jumat",
-   "Z_rata": 609.4233333333334,
-   "Z_sd": 0.14781939897270022,
+   "Z_rata": 609.4,
+   "Z_sd": 0.10170952554313215,
    "Z_terbaik": 609.3,
-   "Z_terburuk": 610.0000000000001,
-   "capai_opt": 46.666666666666664,
-   "gap_rata": 0.020241807538716444,
-   "eval_terbaik_rata": 1229.1,
+   "Z_terburuk": 609.5000000000001,
+   "capai_opt": 50.0,
+   "gap_rata": 0.01641227638274424,
+   "eval_terbaik_rata": 1347.0333333333333,
    "kendaraan_terbaik": 8
   },
   {
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "Q-Kamis",
-   "Z_rata": 614.2533333333333,
-   "Z_sd": 2.1139492920113914,
+   "Z_rata": 614.41,
+   "Z_sd": 2.190630518587162,
    "Z_terbaik": 613.0,
    "Z_terburuk": 617.7,
-   "capai_opt": 73.33333333333333,
-   "gap_rata": 0.20445894507884732,
-   "eval_terbaik_rata": 1388.2333333333333,
+   "capai_opt": 70.0,
+   "gap_rata": 0.23001631321370286,
+   "eval_terbaik_rata": 1288.8,
    "kendaraan_terbaik": 8
   },
   {
@@ -4087,26 +4087,26 @@
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "Q-Selasa",
-   "Z_rata": 539.4266666666666,
-   "Z_sd": 1.2910656740509516,
+   "Z_rata": 539.3766666666667,
+   "Z_sd": 1.2853775329835517,
    "Z_terbaik": 538.8,
    "Z_terburuk": 545.4000000000001,
-   "capai_opt": 66.66666666666666,
-   "gap_rata": 0.1163078445929293,
-   "eval_terbaik_rata": 2269.1666666666665,
+   "capai_opt": 70.0,
+   "gap_rata": 0.10702796337540817,
+   "eval_terbaik_rata": 2490.266666666667,
    "kendaraan_terbaik": 7
   },
   {
    "algoritma": "TS",
    "skenario": "S2b",
    "instance": "Q-Senin",
-   "Z_rata": 635.88,
-   "Z_sd": 30.52593470567565,
+   "Z_rata": 633.5733333333334,
+   "Z_sd": 29.54012972835114,
    "Z_terbaik": 614.0999999999999,
    "Z_terburuk": 681.5000000000001,
-   "capai_opt": 50.0,
-   "gap_rata": 3.546653639472399,
-   "eval_terbaik_rata": 2146.2,
+   "capai_opt": 53.333333333333336,
+   "gap_rata": 3.171036204744071,
+   "eval_terbaik_rata": 2266.5,
    "kendaraan_terbaik": 8
   }
  ],
@@ -4127,13 +4127,13 @@
    "algoritma": "TS",
    "blok": "P",
    "total_terbaik": 3699.2000000000003,
-   "total_rata": 3699.3300000000004
+   "total_rata": 3699.2000000000003
   },
   {
    "algoritma": "TS",
    "blok": "Q",
    "total_terbaik": 3666.4999999999995,
-   "total_rata": 3667.2966666666666
+   "total_rata": 3667.1266666666666
   },
   {
    "algoritma": "LB",
@@ -4240,8 +4240,8 @@
   {
    "algoritma": "paper_GA",
    "blok": "Q",
-   "total_terbaik": 4247.599999999999,
-   "total_rata": 4247.599999999999
+   "total_terbaik": 4247.6,
+   "total_rata": 4247.6
   }
  ],
  "optimum": [
@@ -4369,19 +4369,19 @@
  "uji": {
   "S1": {
    "n_blok": 360,
-   "friedman_chi2": 5.403314917127707,
-   "friedman_p": 0.14453718816668795,
+   "friedman_chi2": 5.645144628099218,
+   "friedman_p": 0.13021054584581895,
    "rank_rata": {
-    "ACO": 2.4430555555555555,
-    "TS": 2.498611111111111,
-    "LB": 2.595833333333333,
-    "GA0": 2.4625
+    "ACO": 2.452777777777778,
+    "TS": 2.4791666666666665,
+    "LB": 2.6013888888888888,
+    "GA0": 2.466666666666667
    },
    "wilcoxon": {
     "TS": {
-     "p": 0.19312623574384524,
-     "aco_lebih_baik": 10,
-     "sama": 350,
+     "p": 0.34923543686916503,
+     "aco_lebih_baik": 4,
+     "sama": 356,
      "aco_lebih_buruk": 0
     },
     "LB": {
@@ -4401,7 +4401,7 @@
   "S2a": {
    "n_blok": 360,
    "friedman_chi2": 127.80856515373391,
-   "friedman_p": 1.6043597074668167e-27,
+   "friedman_p": 1.6043597074668165e-27,
    "rank_rata": {
     "ACO": 1.9319444444444445,
     "TS": 2.577777777777778,
@@ -4416,7 +4416,7 @@
      "aco_lebih_buruk": 6
     },
     "LB": {
-     "p": 1.1542802334286956e-29,
+     "p": 1.1542802334286955e-29,
      "aco_lebih_baik": 148,
      "sama": 210,
      "aco_lebih_buruk": 2
@@ -4431,23 +4431,23 @@
   },
   "S2b": {
    "n_blok": 360,
-   "friedman_chi2": 67.96732318710944,
-   "friedman_p": 1.16259326190892e-14,
+   "friedman_chi2": 64.86591928251195,
+   "friedman_p": 5.358458097612744e-14,
    "rank_rata": {
-    "ACO": 2.251388888888889,
-    "TS": 2.6708333333333334,
-    "LB": 2.763888888888889,
-    "GA0": 2.313888888888889
+    "ACO": 2.261111111111111,
+    "TS": 2.65,
+    "LB": 2.7708333333333335,
+    "GA0": 2.3180555555555555
    },
    "wilcoxon": {
     "TS": {
-     "p": 3.0110483301098246e-15,
-     "aco_lebih_baik": 73,
-     "sama": 284,
+     "p": 5.643847945497003e-14,
+     "aco_lebih_baik": 71,
+     "sama": 286,
      "aco_lebih_buruk": 3
     },
     "LB": {
-     "p": 4.739607109594663e-17,
+     "p": 4.739607109594662e-17,
      "aco_lebih_baik": 85,
      "sama": 274,
      "aco_lebih_buruk": 1
@@ -4773,7 +4773,7 @@
  },
  "param": {
   "ACO": "{'varian': 'ACS+LS', 'n_semut': 30, 'beta': 3, 'rho': 0.3, 'q0': 0.5} | tuning kasus TBS",
-  "TS": "{'tenure': 10, 'variasi': 2} | parameter studi kasus 1 (belum disetel ulang)",
+  "TS": "{'tenure': 15, 'variasi': 2} | tuning kasus TBS",
   "LB": "{'population': 50, 'max_loop': 10, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')} | parameter studi kasus 1 (belum disetel ulang)"
  },
  "jarak": {

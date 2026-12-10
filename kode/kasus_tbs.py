@@ -307,7 +307,7 @@ def run_sm(d, sk, seed=None, params=None) -> dict:
 # masing-masing diisi oleh penanggung jawabnya. Bila kunci belum ada, dipakai parameter terpilih studi kasus 1.
 PARAM_TBS = {
     "ACO": {"varian": "ACS+LS", "n_semut": 30, "beta": 3, "rho": 0.3, "q0": 0.5},   # Okky (tuning_tbs.py ACO)
-    # "TS": {...},    # Alfan
+    "TS": {"tenure": 15, "variasi": 2},    # Alfan (tuning_tbs.py TS)
     # "LB": {...},    # Hafidz
 }
 
