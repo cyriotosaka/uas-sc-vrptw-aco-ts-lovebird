@@ -1,0 +1,630 @@
+{
+ "zstar": {
+  "S1": 1004.068974,
+  "S2a": 1004.068974,
+  "S2b": 1004.068974,
+  "S3": 1004.068974
+ },
+ "ringkasan": [
+  {
+   "algoritma": "G0",
+   "skenario": "S1",
+   "Z_rata": 1045.3133329999996,
+   "Z_sd": 4.625213730065368e-13,
+   "Z_terbaik": 1045.313333,
+   "Z_terburuk": 1045.313333,
+   "capai": 0.0,
+   "eval_terbaik": null,
+   "layak": null
+  },
+  {
+   "algoritma": "GA0",
+   "skenario": "S1",
+   "Z_rata": 1004.0689740000004,
+   "Z_sd": 3.4689102975490264e-13,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1004.068974,
+   "capai": 100.0,
+   "eval_terbaik": 6326.733333333334,
+   "layak": null
+  },
+  {
+   "algoritma": "ACO",
+   "skenario": "S1",
+   "Z_rata": 1004.0689740000004,
+   "Z_sd": 3.4689102975490264e-13,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1004.068974,
+   "capai": 100.0,
+   "eval_terbaik": 877.5333333333333,
+   "layak": null
+  },
+  {
+   "algoritma": "TS",
+   "skenario": "S1",
+   "Z_rata": 1004.0689740000004,
+   "Z_sd": 3.4689102975490264e-13,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1004.068974,
+   "capai": 100.0,
+   "eval_terbaik": 2316.866666666667,
+   "layak": null
+  },
+  {
+   "algoritma": "LB",
+   "skenario": "S1",
+   "Z_rata": 1005.4572817000003,
+   "Z_sd": 4.2361235242458575,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1017.952051,
+   "capai": 90.0,
+   "eval_terbaik": 4917.033333333334,
+   "layak": null
+  },
+  {
+   "algoritma": "G0",
+   "skenario": "S2a",
+   "Z_rata": 1045.3133329999996,
+   "Z_sd": 4.625213730065368e-13,
+   "Z_terbaik": 1045.313333,
+   "Z_terburuk": 1045.313333,
+   "capai": 0.0,
+   "eval_terbaik": null,
+   "layak": null
+  },
+  {
+   "algoritma": "GA0",
+   "skenario": "S2a",
+   "Z_rata": 1017.7780342666667,
+   "Z_sd": 6.828762981281146,
+   "Z_terbaik": 1005.414103,
+   "Z_terburuk": 1030.758974,
+   "capai": 0.0,
+   "eval_terbaik": 1601.2333333333333,
+   "layak": null
+  },
+  {
+   "algoritma": "ACO",
+   "skenario": "S2a",
+   "Z_rata": 1005.2639997000003,
+   "Z_sd": 3.6463649087650905,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1016.019231,
+   "capai": 90.0,
+   "eval_terbaik": 587.2,
+   "layak": null
+  },
+  {
+   "algoritma": "TS",
+   "skenario": "S2a",
+   "Z_rata": 1007.7815895666669,
+   "Z_sd": 5.608813658500561,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1023.121026,
+   "capai": 53.333333333333336,
+   "eval_terbaik": 1610.4333333333334,
+   "layak": null
+  },
+  {
+   "algoritma": "LB",
+   "skenario": "S2a",
+   "Z_rata": 1012.0289999333335,
+   "Z_sd": 7.524486994192852,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1023.962564,
+   "capai": 30.0,
+   "eval_terbaik": 1309.1666666666667,
+   "layak": null
+  },
+  {
+   "algoritma": "G0",
+   "skenario": "S2b",
+   "Z_rata": 1045.3133329999996,
+   "Z_sd": 4.625213730065368e-13,
+   "Z_terbaik": 1045.313333,
+   "Z_terburuk": 1045.313333,
+   "capai": 0.0,
+   "eval_terbaik": null,
+   "layak": null
+  },
+  {
+   "algoritma": "GA0",
+   "skenario": "S2b",
+   "Z_rata": 1006.2339998666667,
+   "Z_sd": 3.1098907186358686,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1015.058718,
+   "capai": 53.333333333333336,
+   "eval_terbaik": 3937.5666666666666,
+   "layak": null
+  },
+  {
+   "algoritma": "ACO",
+   "skenario": "S2b",
+   "Z_rata": 1004.0689740000004,
+   "Z_sd": 3.4689102975490264e-13,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1004.068974,
+   "capai": 100.0,
+   "eval_terbaik": 877.5333333333333,
+   "layak": null
+  },
+  {
+   "algoritma": "TS",
+   "skenario": "S2b",
+   "Z_rata": 1004.450512466667,
+   "Z_sd": 2.0897722474926588,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1015.515128,
+   "capai": 96.66666666666667,
+   "eval_terbaik": 2060.6,
+   "layak": null
+  },
+  {
+   "algoritma": "LB",
+   "skenario": "S2b",
+   "Z_rata": 1008.2134698000004,
+   "Z_sd": 6.627598392706384,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1021.350256,
+   "capai": 70.0,
+   "eval_terbaik": 2011.1666666666667,
+   "layak": null
+  },
+  {
+   "algoritma": "G0",
+   "skenario": "S3",
+   "Z_rata": 2045.3133329999996,
+   "Z_sd": 4.625213730065368e-13,
+   "Z_terbaik": 2045.313333,
+   "Z_terburuk": 2045.313333,
+   "capai": 0.0,
+   "eval_terbaik": null,
+   "layak": 0.0
+  },
+  {
+   "algoritma": "GA0",
+   "skenario": "S3",
+   "Z_rata": 1004.7248885333337,
+   "Z_sd": 2.4961627621273808,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1013.907692,
+   "capai": 93.33333333333333,
+   "eval_terbaik": 7381.633333333333,
+   "layak": 100.0
+  },
+  {
+   "algoritma": "ACO",
+   "skenario": "S3",
+   "Z_rata": 1006.120734666667,
+   "Z_sd": 5.320408843149645,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1019.457179,
+   "capai": 86.66666666666667,
+   "eval_terbaik": 2994.0666666666666,
+   "layak": 100.0
+  },
+  {
+   "algoritma": "TS",
+   "skenario": "S3",
+   "Z_rata": 1004.0689740000004,
+   "Z_sd": 3.4689102975490264e-13,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1004.068974,
+   "capai": 100.0,
+   "eval_terbaik": 2619.866666666667,
+   "layak": 100.0
+  },
+  {
+   "algoritma": "LB",
+   "skenario": "S3",
+   "Z_rata": 1004.9132817000004,
+   "Z_sd": 3.2290096891775093,
+   "Z_terbaik": 1004.068974,
+   "Z_terburuk": 1017.952051,
+   "capai": 93.33333333333333,
+   "eval_terbaik": 4039.8,
+   "layak": 100.0
+  }
+ ],
+ "friedman": {
+  "S1": {
+   "dengan_G0": {
+    "chi2": 113.8867924528302,
+    "p": 1.0784529056182558e-23,
+    "rank": {
+     "G0": 5.0,
+     "GA0": 2.45,
+     "ACO": 2.45,
+     "TS": 2.45,
+     "LB": 2.65
+    }
+   },
+   "tanpa_G0": {
+    "chi2": 9.000000000000332,
+    "p": 0.02929088653488386,
+    "rank": {
+     "GA0": 2.45,
+     "ACO": 2.45,
+     "TS": 2.45,
+     "LB": 2.65
+    }
+   }
+  },
+  "S2a": {
+   "dengan_G0": {
+    "chi2": 93.13475177304973,
+    "p": 2.84023849591929e-19,
+    "rank": {
+     "G0": 5.0,
+     "GA0": 3.6,
+     "ACO": 1.5666666666666667,
+     "TS": 2.1,
+     "LB": 2.7333333333333334
+    }
+   },
+   "tanpa_G0": {
+    "chi2": 46.954545454545446,
+    "p": 3.5538515840982825e-10,
+    "rank": {
+     "GA0": 3.6,
+     "ACO": 1.5666666666666667,
+     "TS": 2.1,
+     "LB": 2.7333333333333334
+    }
+   }
+  },
+  "S2b": {
+   "dengan_G0": {
+    "chi2": 93.43661971830991,
+    "p": 2.4500834530907464e-19,
+    "rank": {
+     "G0": 5.0,
+     "GA0": 2.933333333333333,
+     "ACO": 2.1,
+     "TS": 2.183333333333333,
+     "LB": 2.783333333333333
+    }
+   },
+   "tanpa_G0": {
+    "chi2": 22.642857142857117,
+    "p": 4.793113247206613e-05,
+    "rank": {
+     "GA0": 2.933333333333333,
+     "ACO": 2.1,
+     "TS": 2.183333333333333,
+     "LB": 2.783333333333333
+    }
+   }
+  },
+  "S3": {
+   "dengan_G0": {
+    "chi2": 105.19420289855076,
+    "p": 7.700348486089707e-22,
+    "rank": {
+     "G0": 5.0,
+     "GA0": 2.5,
+     "ACO": 2.65,
+     "TS": 2.3666666666666667,
+     "LB": 2.4833333333333334
+    }
+   },
+   "tanpa_G0": {
+    "chi2": 4.866666666666787,
+    "p": 0.18182490180598296,
+    "rank": {
+     "GA0": 2.5,
+     "ACO": 2.65,
+     "TS": 2.3666666666666667,
+     "LB": 2.4833333333333334
+    }
+   }
+  }
+ },
+ "pasangan": {
+  "S1": {
+   "GA0|ACO": {
+    "p": 1.0,
+    "p_holm": 1.0,
+    "lebih_baik": null
+   },
+   "GA0|TS": {
+    "p": 1.0,
+    "p_holm": 1.0,
+    "lebih_baik": null
+   },
+   "GA0|LB": {
+    "p": 0.08140421643320045,
+    "p_holm": 0.24421264929960135,
+    "lebih_baik": null
+   },
+   "ACO|TS": {
+    "p": 1.0,
+    "p_holm": 1.0,
+    "lebih_baik": null
+   },
+   "ACO|LB": {
+    "p": 0.08140421643320045,
+    "p_holm": 0.24421264929960135,
+    "lebih_baik": null
+   },
+   "TS|LB": {
+    "p": 0.08140421643320045,
+    "p_holm": 0.24421264929960135,
+    "lebih_baik": null
+   }
+  },
+  "S2a": {
+   "GA0|ACO": {
+    "p": 1.9386826820189644e-10,
+    "p_holm": 1.1632096092113787e-09,
+    "lebih_baik": "ACO"
+   },
+   "GA0|TS": {
+    "p": 3.413253177187262e-07,
+    "p_holm": 1.706626588593631e-06,
+    "lebih_baik": "TS"
+   },
+   "GA0|LB": {
+    "p": 0.009741326085284057,
+    "p_holm": 0.019482652170568115,
+    "lebih_baik": "LB"
+   },
+   "ACO|TS": {
+    "p": 0.005416362267425049,
+    "p_holm": 0.01624908680227515,
+    "lebih_baik": "ACO"
+   },
+   "ACO|LB": {
+    "p": 4.731074548090292e-06,
+    "p_holm": 1.8924298192361168e-05,
+    "lebih_baik": "ACO"
+   },
+   "TS|LB": {
+    "p": 0.01800990350372255,
+    "p_holm": 0.019482652170568115,
+    "lebih_baik": "TS"
+   }
+  },
+  "S2b": {
+   "GA0|ACO": {
+    "p": 2.931562371107496e-05,
+    "p_holm": 0.00017589374226644977,
+    "lebih_baik": "ACO"
+   },
+   "GA0|TS": {
+    "p": 0.00026666015169312914,
+    "p_holm": 0.0013333007584656457,
+    "lebih_baik": "TS"
+   },
+   "GA0|LB": {
+    "p": 0.8195251657733638,
+    "p_holm": 0.8195251657733638,
+    "lebih_baik": null
+   },
+   "ACO|TS": {
+    "p": 0.33371069574356604,
+    "p_holm": 0.6674213914871321,
+    "lebih_baik": null
+   },
+   "ACO|LB": {
+    "p": 0.0013647141684132362,
+    "p_holm": 0.005458856673652945,
+    "lebih_baik": "ACO"
+   },
+   "TS|LB": {
+    "p": 0.005253714221008713,
+    "p_holm": 0.01576114266302614,
+    "lebih_baik": "TS"
+   }
+  },
+  "S3": {
+   "GA0|ACO": {
+    "p": 0.3411696925739055,
+    "p_holm": 1.0,
+    "lebih_baik": null
+   },
+   "GA0|TS": {
+    "p": 0.16074199750363027,
+    "p_holm": 0.8037099875181514,
+    "lebih_baik": null
+   },
+   "GA0|LB": {
+    "p": 0.9590964436965315,
+    "p_holm": 1.0,
+    "lebih_baik": null
+   },
+   "ACO|TS": {
+    "p": 0.04177393035130319,
+    "p_holm": 0.2506435821078191,
+    "lebih_baik": null
+   },
+   "ACO|LB": {
+    "p": 0.3411944655884215,
+    "p_holm": 1.0,
+    "lebih_baik": null
+   },
+   "TS|LB": {
+    "p": 0.16080212144022055,
+    "p_holm": 0.8037099875181514,
+    "lebih_baik": null
+   }
+  }
+ },
+ "g0": {
+  "S1": {
+   "GA0": 1.685298194892643e-14,
+   "ACO": 1.685298194892643e-14,
+   "TS": 1.685298194892643e-14,
+   "LB": 6.115087734192548e-14
+  },
+  "S2a": {
+   "GA0": 1.2107913587996517e-12,
+   "ACO": 6.115087734192548e-14,
+   "TS": 6.806907907462864e-13,
+   "LB": 1.0839050833355483e-12
+  },
+  "S2b": {
+   "GA0": 6.859362539125107e-13,
+   "ACO": 1.685298194892643e-14,
+   "TS": 2.708470674786271e-14,
+   "LB": 3.20337969531716e-13
+  },
+  "S3": {
+   "GA0": 4.1573690149264756e-14,
+   "ACO": 8.644196499901775e-14,
+   "TS": 1.685298194892643e-14,
+   "LB": 4.1617062266768634e-14
+  }
+ },
+ "peringkat": {
+  "S1": {
+   "GA0": 2.0,
+   "ACO": 2.0,
+   "TS": 2.0,
+   "LB": 4.0,
+   "G0": 5.0
+  },
+  "S2a": {
+   "GA0": 4.0,
+   "ACO": 1.0,
+   "TS": 2.0,
+   "LB": 3.0,
+   "G0": 5.0
+  },
+  "S2b": {
+   "GA0": 3.0,
+   "ACO": 1.0,
+   "TS": 2.0,
+   "LB": 4.0,
+   "G0": 5.0
+  },
+  "S3": {
+   "GA0": 2.0,
+   "ACO": 4.0,
+   "TS": 1.0,
+   "LB": 3.0,
+   "G0": 5.0
+  }
+ },
+ "peringkat_rata": {
+  "G0": 5.0,
+  "GA0": 2.75,
+  "ACO": 2.0,
+  "TS": 1.75,
+  "LB": 3.5
+ },
+ "lb_terbaik_S1": {
+  "seed": 2026,
+  "Z": 1004.068974358974,
+  "biaya": 1003.833333333333,
+  "kendaraan": 5,
+  "jarak": 111.6,
+  "muatan": 81.93333333333332,
+  "kepuasan": 76.43589743589746,
+  "luar_jendela_optimal": 9,
+  "rute": "0-5-4-7-0 | 0-1-2-8-0 | 0-10-0 | 0-13-12-11-0 | 0-3-6-9-0"
+ },
+ "tuning_lb": [
+  {
+   "peringkat": 1,
+   "konfigurasi": "{'population': 50, 'max_loop': 10, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1004.068974358974,
+   "Z_sd": 0.0,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1004.068974358974,
+   "capai_bks": 100,
+   "eval_terbaik_rata": 2270.8,
+   "waktu_rata": 8.907374329999584
+  },
+  {
+   "peringkat": 2,
+   "konfigurasi": "{'population': 40, 'max_loop': 10, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1004.068974358974,
+   "Z_sd": 0.0,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1004.068974358974,
+   "capai_bks": 100,
+   "eval_terbaik_rata": 5717.1,
+   "waktu_rata": 8.660054460000538
+  },
+  {
+   "peringkat": 3,
+   "konfigurasi": "{'population': 40, 'max_loop': 20, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide')}",
+   "Z_rata": 1004.068974358974,
+   "Z_sd": 0.0,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1004.068974358974,
+   "capai_bks": 100,
+   "eval_terbaik_rata": 12271.4,
+   "waktu_rata": 7.024136419998831
+  },
+  {
+   "peringkat": 4,
+   "konfigurasi": "{'population': 40, 'max_loop': 20, 'elite': 1, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1005.457282051282,
+   "Z_sd": 4.390214400824472,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1017.952051282051,
+   "capai_bks": 90,
+   "eval_terbaik_rata": 6754.4,
+   "waktu_rata": 9.044891609999468
+  },
+  {
+   "peringkat": 5,
+   "konfigurasi": "{'population': 30, 'max_loop': 10, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1005.597307692308,
+   "Z_sd": 4.833014357290653,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1019.352307692308,
+   "capai_bks": 90,
+   "eval_terbaik_rata": 3408.5,
+   "waktu_rata": 9.619149919999472
+  },
+  {
+   "peringkat": 6,
+   "konfigurasi": "{'population': 50, 'max_loop': 20, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1006.581179487179,
+   "Z_sd": 5.449453617773671,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1019.352307692308,
+   "capai_bks": 80,
+   "eval_terbaik_rata": 2986.0,
+   "waktu_rata": 8.450404839999829
+  },
+  {
+   "peringkat": 7,
+   "konfigurasi": "{'population': 30, 'max_loop': 20, 'elite': 1, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1007.18482051282,
+   "Z_sd": 6.61726501003375,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1021.344358974359,
+   "capai_bks": 80,
+   "eval_terbaik_rata": 3826.4,
+   "waktu_rata": 7.547909630000504
+  },
+  {
+   "peringkat": 8,
+   "konfigurasi": "{'population': 40, 'max_loop': 20, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1008.573128205128,
+   "Z_sd": 7.310909235256106,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1021.344358974359,
+   "capai_bks": 70,
+   "eval_terbaik_rata": 7112.7,
+   "waktu_rata": 7.396751109998149
+  },
+  {
+   "peringkat": 9,
+   "konfigurasi": "{'population': 30, 'max_loop': 20, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}",
+   "Z_rata": 1009.762230769231,
+   "Z_sd": 7.361069267170402,
+   "Z_terbaik": 1004.068974358974,
+   "Z_terburuk": 1019.352307692308,
+   "capai_bks": 60,
+   "eval_terbaik_rata": 7072.6,
+   "waktu_rata": 6.442338539998309
+  }
+ ],
+ "konfigurasi_lb": "{'population': 50, 'max_loop': 10, 'elite': 2, 'p_neighborhood': 0.9, 'operators': ('swap_two', 'flip', 'interchange', 'slide', 'guided_swap')}"
+}
