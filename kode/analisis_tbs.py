@@ -42,7 +42,8 @@ def agregat(g):
                           inst_selalu_opt=int(g.groupby("instance").capai_opt.all().sum()),
                           kendaraan_lebih=(g.kendaraan - g.instance.map(opt.kendaraan_opt)).mean(),
                           eval_terbaik_rata=g.eval_terbaik.mean(), eval_terbaik_median=g.eval_terbaik.median(),
-                          waktu_rata=g.waktu.mean(), jarak_total_rata=g.Z.mean() * 12))
+                          waktu_rata=g.waktu.mean(), jarak_total_rata=g.Z.mean() * 12,
+                          run_truk_lebih=int((g.kendaraan > g.instance.map(opt.kendaraan_opt)).sum())))
 
 
 R = df.groupby(["algoritma", "skenario"]).apply(agregat, include_groups=False).reset_index()
@@ -92,6 +93,12 @@ for sk in SK:
         w = stats.wilcoxon(piv["ACO"], piv[a], zero_method="wilcox")
         res["wilcoxon"][a] = dict(p=float(w.pvalue), aco_lebih_baik=int((dif < -1e-9).sum()),
                                   sama=int((dif.abs() <= 1e-9).sum()), aco_lebih_buruk=int((dif > 1e-9).sum()))
+    # koreksi Holm untuk 3 perbandingan berpasangan ACO vs lainnya dalam satu skenario
+    ps = sorted([(v["p"], a) for a, v in res["wilcoxon"].items() if v["p"] is not None])
+    m, maks = len(ps), 0.0
+    for i, (pv, a) in enumerate(ps):
+        maks = max(maks, min(1.0, (m - i) * pv))
+        res["wilcoxon"][a]["p_holm"] = maks
     uji[sk] = res
 
 with pd.ExcelWriter("hasil_tbs/ringkasan_tbs.xlsx") as xw:
@@ -231,6 +238,8 @@ data = dict(
     param={a: str(kt.param_tbs(a)[0]) + " | " + kt.param_tbs(a)[1] for a in ["ACO", "TS", "LB"] if a in algs},
     jarak=kt.JARAK, param_aco=kt.param_tbs("ACO")[0], param_aco_sumber=kt.param_tbs("ACO")[1],
     n_tuning=int(sum(len(v) for k, v in tun.items() if "semua" in k.lower())),
+    tuning_ts=pd.read_excel("hasil_tbs/tuning_TS.xlsx", sheet_name=0).to_dict("records") if os.path.exists("hasil_tbs/tuning_TS.xlsx") else [],
+    tuning_lb=pd.read_excel("hasil_tbs/tuning_LB.xlsx", sheet_name=0).to_dict("records") if os.path.exists("hasil_tbs/tuning_LB.xlsx") else [],
     tuning={k: v.drop(columns=[c for c in v.columns if c.startswith("_")], errors="ignore").head(60).to_dict("records")
             for k, v in tun.items() if "ringkasan" in k.lower() or "semut" in k.lower()},
 )
