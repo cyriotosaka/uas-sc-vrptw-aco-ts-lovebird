@@ -11,11 +11,9 @@ Perbandingan tiga metaheuristik (**Ant Colony Optimization**, **Tabu Search**, d
 | Alfan Ghofari Prasanna Firmansyah | 5026231208 | **Tabu Search (TS)** | Implementasi & tuning TS (Kasus 1 & 2), audit & analisis statistik (Friedman/Wilcoxon), modul dashboard Kasus 2 (CVRP umum + unggah Excel) |
 | Muhammad Ikhwanul Hafidz | 5026231192 | **Lovebird Algorithm (LB)** | Implementasi & tuning LB (Kasus 1 & 2), analisis rute & dokumentasi dashboard |
 
-> 🌐 **Dashboard online:** https://uas-sc-vrptw-dashboard.vercel.app (Python berjalan di browser via `stlite`; pemuatan pertama ±20–60 detik)
+> 🌐 **Dashboard online (langsung buka di browser):** https://uas-sc-vrptw-dashboard.vercel.app *(tanpa instalasi; pemuatan pertama ±20–60 detik)*
 >
-> 🖥️ **Dashboard lokal:** `cd kode && streamlit run app_dashboard.py` — lihat [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md)
->
-> 📊 **Protokol Kasus 2 (TBS / CVRP):** [`PANDUAN_KASUS_TBS.md`](PANDUAN_KASUS_TBS.md) · **Kolaborasi & Auto-Deploy:** [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md)
+> 📄 **Laporan final:** `Laporan_Hasil_UAS_Kasus1_VRPTW_Final.pdf` · `Laporan_Hasil_UAS_Kasus2_TBS_Final.pdf`
 
 ---
 
@@ -122,41 +120,5 @@ uas-sc-vrptw-aco-ts-lovebird/
 
 ---
 
-## Cara Menjalankan
+Untuk melihat hasil dan mencoba simulasi secara langsung tanpa instalasi, buka **[Dashboard Online](https://uas-sc-vrptw-dashboard.vercel.app)**. Panduan teknis menjalankan secara lokal, reproduksi eksperimen, dan kolaborasi tersedia di [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md), [`PANDUAN_KASUS_TBS.md`](PANDUAN_KASUS_TBS.md), dan [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md).
 
-### 1. Dashboard Lokal (Streamlit)
-```bash
-python3 -m venv .venv
-source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
-pip install -r kode/requirements.txt
-cd kode
-streamlit run app_dashboard.py
-```
-
-### 2. Uji Pradeploy & Preview Versi Web (`stlite` / Vercel)
-```bash
-python kode/cek_deploy.py          # validasi sintaks, import web, hasil Kasus 1 & 2, dan AppTest
-node deploy_vercel/build.mjs       # bangun folder public/
-python3 -m http.server 8000 -d public
-```
-
-### 3. Reproduksi Eksperimen
-```bash
-cd kode
-# Kasus 1 (VRPTW)
-python jalankan_eksperimen.py G0 GA0 ACO TS LB
-python statistik_kasus1.py
-
-# Kasus 2 (CVRP TBS)
-python jalankan_tbs.py OPT SM G0 GA0 ACO TS LB
-python analisis_tbs.py
-python analisis_tabu_search_alfan_kasus_2.py
-```
-
----
-
-## Alur Kerja Git & Auto-Deploy
-
-1. `git pull origin main` sebelum mulai bekerja.
-2. Buat branch sendiri (mis. `alfan-dashboard-cvrp`), pastikan `python kode/cek_deploy.py` berakhir dengan **`SEMUA AMAN. Boleh push.`**
-3. Push ke branch dan buat Pull Request ke `main`. Setelah cek GitHub Actions hijau ✅ dan PR di-merge, dashboard otomatis ter-deploy ke **`https://uas-sc-vrptw-dashboard.vercel.app`**.
