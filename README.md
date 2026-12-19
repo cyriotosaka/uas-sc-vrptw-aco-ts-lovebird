@@ -1,146 +1,162 @@
-# UAS Soft Computing — ACO vs Tabu Search vs Lovebird untuk VRPTW R-FAPDC
+# UAS Soft Computing — ACO vs Tabu Search vs Lovebird (VRPTW & CVRP)
 
-Perbandingan tiga metaheuristik untuk optimasi rute distribusi produk pertanian segar dengan jendela waktu (VRPTW), memakai data asli **Sun dkk. (2022)**: 1 depot dan 13 titik distribusi. Proyek ini melanjutkan tugas UTS (Greedy vs GA, repo `vrptw-ga`).
+Perbandingan tiga metaheuristik (**Ant Colony Optimization**, **Tabu Search**, dan **Lovebird Algorithm**) terhadap baseline UTS (**Greedy `G0`** dan **GA `GA0`**) serta baseline paper (**Saving Matrix `SM`**) pada dua studi kasus optimasi rute kendaraan:
 
-| Anggota | NRP | Algoritma | Tugas bersama |
+1. **Studi Kasus 1 — VRPTW (Sun dkk., 2022):** distribusi produk pertanian segar R-FAPDC, Jinzhou, Dalian (1 depot + 13 pelanggan, kendala kapasitas + jendela waktu + kepuasan fuzzy).
+2. **Studi Kasus 2 — CVRP Umum (benchmark TBS, Yuliza dkk., 2025):** pengangkutan muatan sisa TBS kelapa sawit (2 blok × 14 TPH × 6 hari = **12 instance**, kapasitas truk 10 ton, minimasi total jarak tanpa jendela waktu, acuan **optimum eksak**). Di dashboard, mode *Simulasi langsung* Kasus 2 juga mendukung **unggah data CVRP umum kustom (Excel)**.
+
+| Anggota | NRP | Algoritma | Fokus Kontribusi |
 |---|---|---|---|
-| Okky Priscila Putri | 5026231168 | **Ant Colony Optimization (ACO)** | Pendahuluan, data dan model, rancangan eksperimen, baseline G0/GA0, kesimpulan, penggabungan laporan |
-| Alfan Ghofari Prasanna Firmansyah | 5026231208 | **Tabu Search (TS)** | Perbandingan 5 algoritma: uji Friedman dan Wilcoxon, peringkat, boxplot |
-| Muhammad Ikhwanul Hafidz | 5026231192 | **Lovebird Algorithm (LB)** | Dashboard Streamlit dan analisis/perbandingan peta rute |
+| Okky Priscila Putri | 5026231168 | **Ant Colony Optimization (ACO)** | Model, kerangka eksperimen, ACO (AS/ACS/ACS+2-opt), baseline G0/GA0/SM, dashboard inti, penggabungan laporan |
+| Alfan Ghofari Prasanna Firmansyah | 5026231208 | **Tabu Search (TS)** | Implementasi & tuning TS (Kasus 1 & 2), audit & analisis statistik (Friedman/Wilcoxon), modul dashboard Kasus 2 (CVRP umum + unggah Excel) |
+| Muhammad Ikhwanul Hafidz | 5026231192 | **Lovebird Algorithm (LB)** | Implementasi & tuning LB (Kasus 1 & 2), analisis rute & dokumentasi dashboard |
 
-> 🌐 **Dashboard online:** https://uas-sc-vrptw-dashboard.vercel.app (Python berjalan di browser; pemuatan pertama ±40 detik)
+> 🌐 **Dashboard online:** https://uas-sc-vrptw-dashboard.vercel.app (Python berjalan di browser via `stlite`; pemuatan pertama ±20–60 detik)
 >
-> 🤝 **Alfan dan Hafidz, mulai dari sini:** [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md) (setup, cara push, auto-deploy, solusi error)
+> 🖥️ **Dashboard lokal:** `cd kode && streamlit run app_dashboard.py` — lihat [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md)
 >
-> 🖥️ **Dashboard lokal:** `cd kode && streamlit run app_dashboard.py`. Panduan lengkap ada di [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md).
+> 📊 **Protokol Kasus 2 (TBS / CVRP):** [`PANDUAN_KASUS_TBS.md`](PANDUAN_KASUS_TBS.md) · **Kolaborasi & Auto-Deploy:** [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md)
 
 ---
 
-## Status pekerjaan
+## Status Pekerjaan
 
-### ✅ Sudah selesai (Okky)
-- Kerangka eksperimen bersama: `kode/uas_core.py` dan `kode/jalankan_eksperimen.py`.
-- Implementasi ACO (`kode/aco.py`) dengan varian AS, ACS, dan ACS + 2-opt.
-- Penyetelan parameter ACO: 45 konfigurasi × 10 seed di S1 (`kode/hasil/tuning_aco.xlsx`).
-- Eksperimen utama G0, GA0, dan ACO (+ varian AS/ACS sebagai pembanding) di S1, S2a, S2b, S3 × 30 seed.
-- Dashboard Streamlit UAS (`kode/app_dashboard.py`). TS/LB tampil otomatis begitu filenya ada ([panduan](PANDUAN_DASHBOARD.md)).
-- Laporan bagian Okky: **`Laporan_Hasil_UAS_Bagian_Okky_ACO.docx`**. Bagian anggota lain ditandai kotak abu-abu `[Bagian Alfan: ...]` dan `[Bagian Hafidz: ...]`.
+### ✅ Selesai — Studi Kasus 1 (VRPTW R-FAPDC)
+- Kerangka eksperimen bersama (`kode/vrptw_core.py`, `kode/uas_core.py`, `kode/jalankan_eksperimen.py`).
+- Implementasi, penyetelan parameter (seed 1–10), dan eksperimen utama 30 seed (seed 2026–2055) pada S1, S2a, S2b, dan S3 untuk seluruh algoritma: **ACO**, **TS**, **LB**, **GA0**, **G0** (plus varian `ACO-AS` & `ACO-ACS`).
+- Analisis statistik lima algoritma (`kode/statistik_kasus1.py`, `kode/hasil/statistik_kasus1.xlsx`) dan laporan final: **`Laporan_Hasil_UAS_Kasus1_VRPTW_Final.docx`** / **`.pdf`**.
 
-### ⏳ Belum (dilanjutkan)
-**Alfan (TS)**
-- [ ] Buat `kode/ts.py` dari `kode/templat_algoritma.py`.
-- [ ] Setel parameter di S1 dengan seed 1–10 (contoh: lihat `kode/tuning_aco.py`).
-- [ ] Beri nama fungsi `run_ts` dan isi `PARAM_TERPILIH` (otomatis terdaftar lewat `daftar_algoritma.py`), lalu jalankan `python jalankan_eksperimen.py TS`.
-- [ ] Isi laporan: 2.3, 3.5, 4.3, 3.3 (uji statistik), dan 4.5 (perbandingan 5 algoritma).
+### ✅ Selesai — Studi Kasus 2 (CVRP Umum · Benchmark TBS)
+- Model CVRP & 12 instance (`kode/kasus_tbs.py`), optimum eksak Held-Karp (`kode/hasil_tbs/optimum.xlsx`), serta baseline Saving Matrix (`SM`).
+- Tuning (`kode/tuning_tbs.py`) dan eksperimen utama 1.080 run per metaheuristik (12 instance × S1/S2a/S2b × 30 seed) untuk **ACO**, **TS**, dan **LB**; seluruh `PARAM_TBS` sudah terisi di `kode/kasus_tbs.py`.
+- Analisis gabungan (`kode/analisis_tbs.py`), audit khusus TS (`kode/analisis_tabu_search_alfan_kasus_2.py`, [`laporan_tabu_search_alfan_kasus_2.md`](kode/hasil_tbs/laporan_tabu_search_alfan_kasus_2.md)), dan laporan final: **`Laporan_Hasil_UAS_Kasus2_TBS_Final.docx`** / **`.pdf`**.
 
-**Hafidz (Lovebird)**
-- [ ] Buat `kode/lovebird.py` dari `kode/templat_algoritma.py`.
-- [ ] Setel parameter di S1 dengan seed 1–10.
-- [ ] Beri nama fungsi `run_lb` dan isi `PARAM_TERPILIH` (otomatis terdaftar), lalu jalankan `python jalankan_eksperimen.py LB`.
-- [ ] Isi laporan: 2.4, 3.6, 4.4, dan 4.6 (analisis rute dan dashboard; screenshot di `docs/screenshots/`).
-
-**Bersama (setelah TS dan LB selesai)**
-- [ ] Jalankan ulang **semua algoritma di satu laptop yang sama** supaya waktu komputasi sebanding.
-- [ ] Perbarui Z\* (Z terbaik yang diketahui) bila TS/LB menemukan Z < 1.004,07.
-- [ ] Kesimpulan dan rekomendasi akhir (Bab 5), lalu presentasi.
+### ✅ Selesai — Dashboard Terpadu (Kasus 1 + Kasus 2 CVRP Umum)
+- Pemilih **Studi kasus** di sidebar (`Kasus 1 · VRPTW (R-FAPDC)` dan `Kasus 2 · CVRP Umum (TBS)`) melalui `kode/app_dashboard.py` + `kode/dashboard_cvrp.py`.
+- Kontrol parameter langsung di mode *Simulasi langsung* untuk **ACO**, **Tabu Search**, dan **Lovebird**.
+- Unggah Excel kustom di mode *Simulasi langsung* baik untuk **VRPTW** (Kasus 1) maupun **CVRP umum** (Kasus 2, dilengkapi tombol *Unduh template Excel CVRP*).
+- Validasi otomatis (`kode/cek_deploy.py`) dan auto-deploy Vercel (`deploy_vercel/build.mjs`, `.github/workflows/deploy-dashboard.yml`).
 
 ---
 
-## Kesepakatan eksperimen (WAJIB sama untuk semua algoritma)
+## Protokol Eksperimen Bersama
 
-| Hal | Nilai |
-|---|---|
-| Data | `kode/Data_Paper_Sun2022.xlsx` (tidak boleh diubah) |
-| Fungsi objektif | `Z = C1 + C2 + C3 + (1 − F)` dari `vrptw_core.py` UTS (tidak boleh diubah) |
-| Representasi | Permutasi 13 pelanggan → dipecah jadi rute dengan **dekode split** (`ev.nilai(perm)`) |
-| Skenario | **S1** 40.200 evaluasi · **S2a** 2.000 · **S2b** 5.000 · **S3** 40.200 + penalti 1.000 per kunjungan di luar (E, L) |
-| Seed eksperimen utama | 2026–2055 (`uc.SEEDS`), 30 ulangan |
-| Seed penyetelan | 1–10 (jangan pakai seed eksperimen utama) |
-| 1 evaluasi | 1 kali menilai 1 solusi lengkap, **termasuk tetangga pada local search**. Wajib lewat `ev.nilai()` |
-| Output | `uc.hasil_standar(...)` → `kode/hasil/hasil_<ALG>.xlsx` (kolom seragam) |
-
-Kolom output: `algoritma, konfigurasi, skenario, seed, Z, Z_model, biaya, C1, C2, C3, kendaraan, jarak, muatan, kepuasan, luar_jendela_optimal, pelanggaran_toleransi, n_evals, waktu, iter_terbaik, eval_terbaik, rute`.
+| Aspek | Studi Kasus 1 (VRPTW) | Studi Kasus 2 (CVRP · TBS) |
+|---|---|---|
+| Sumber data | `kode/Data_Paper_Sun2022.xlsx` (13 pelanggan, 1 instance) | `kode/kasus_tbs.py` (2 blok × 14 TPH × 6 hari = 12 instance) |
+| Fungsi objektif | `Z = C1 + C2 + C3 + (1 − F)` | `Z = total jarak (km)` (`f1=f3=f4=0, f2=1`, tanpa jendela waktu) |
+| Kendala | Kapasitas (`Q = 1,5 t`) + jendela waktu | Kapasitas truk (`Q = 10 t`), muatan sisa harian |
+| Acuan `Z*` | Nilai terbaik dari semua algoritma (`1.004,07`) | **Optimum eksak** (`kode/hasil_tbs/optimum.xlsx`) |
+| Skenario | **S1** (40.200), **S2a** (2.000), **S2b** (5.000), **S3** (40.200 + penalti 1.000) | **S1** (40.200), **S2a** (2.000), **S2b** (5.000); **S3 tidak berlaku** |
+| Seed & ulangan | Tuning seed 1–10 · Utama seed 2026–2055 (30 run/skenario) | Tuning seed 1–10 · Utama seed 2026–2055 (360 run/skenario) |
+| Representasi | Permutasi pelanggan + dekode *Split* (`ev.nilai(perm)`) | Kode algoritma **identik** tanpa perubahan |
 
 ---
 
-## Hasil sementara (ACO vs baseline, 30 ulangan)
+## Ringkasan Hasil
 
-Z\* = 1.004,07 di semua skenario. "Capai Z\*" = persentase ulangan yang mencapai Z\*.
+### Studi Kasus 1 — VRPTW (30 ulangan per skenario, `Z* = 1.004,07`)
 
-| Skenario | ACO (ACS + 2-opt) | GA0 (GA UTS) | G0 (Greedy UTS) |
-|---|---|---|---|
-| S1 | Z 1.004,07 · 100% · ~878 evaluasi ke solusi terbaik | Z 1.004,07 · 100% · ~6.327 evaluasi | 1.045,31 |
-| S2a (2.000) | rata-rata 1.005,26 · 90% | rata-rata 1.017,78 · 0% | 1.045,31 |
-| S2b (5.000) | 1.004,07 · 100% | rata-rata 1.006,23 · 53,3% | 1.045,31 |
-| S3 | rata-rata 1.006,12 · 86,7% · semua layak | rata-rata 1.004,72 · 93,3% · semua layak | 2.045,31 (1 pelanggaran) |
+| Skenario | ACO (`ACS+LS`) | Tabu Search (`TS`) | Lovebird (`LB`) | GA0 (UTS) | Greedy (`G0`) |
+|---|---|---|---|---|---|
+| **S1** (40.200 eval) | **1.004,07** · 100% (~878 eval) | **1.004,07** · 100% (~2.317 eval) | 1.005,46 · 90,0% | **1.004,07** · 100% (~6.327 eval) | 1.045,31 |
+| **S2a** (2.000 eval) | **1.005,26** · 90,0% | 1.007,78 · 53,3% | 1.012,03 · 30,0% | 1.017,78 · 0,0% | 1.045,31 |
+| **S2b** (5.000 eval) | **1.004,07** · 100% | 1.004,45 · 96,7% | 1.008,21 · 70,0% | 1.006,23 · 53,3% | 1.045,31 |
+| **S3** (jendela tegas) | 1.006,12 · 86,7% (100% layak) | **1.004,07** · 100% (100% layak) | 1.004,91 · 93,3% (100% layak) | 1.004,72 · 93,3% (100% layak) | 2.045,31 (tak layak) |
 
-Parameter ACO terpilih: ACS + 2-opt, 20 semut, α = 1, β = 3, ρ = 0,3, q0 = 0,9, ξ = 0,1.
+Parameter terpilih Kasus 1:
+- **ACO:** `ACS+LS`, `n_semut=20`, `α=1`, `β=3`, `ρ=0,3`, `q0=0,9`, `ξ=0,1`
+- **TS:** `tenure=10`, `variasi=2`
+- **LB:** `population=50`, `max_loop=10`, `elite=2`, `p_neighborhood=0,9`, 5 operator (`swap_two`, `flip`, `interchange`, `slide`, `guided_swap`)
 
-**Temuan penting:**
-- Tanpa local search 2-opt, ACO sering terjebak: hanya 41–49% ulangan uji pendahuluan yang mencapai Z\*.
-- Di S3, q0 = 0,9 terlalu eksploitatif. Dengan q0 = 0,5, ACO mencapai 100% (`kode/uji_s3.py`).
-- Solusi terbaik (5 kendaraan): `0-1-2-8-0 | 0-13-12-11-0 | 0-5-4-7-0 | 0-10-0 | 0-3-6-9-0`, total biaya 1.003,83 CNY.
+### Studi Kasus 2 — CVRP TBS (360 run/skenario, gap terhadap optimum eksak)
+
+| Skenario | ACO | Tabu Search (`TS`) | Lovebird (`LB`) | GA0 (UTS) | Greedy (`G0`) | Saving Matrix (`SM`) |
+|---|---|---|---|---|---|---|
+| **S1** (40.200 eval) | **0,0000%** · 100,00% opt | 0,0085% · 98,89% opt | 0,0021% · 96,39% opt | 0,0018% · 97,50% opt | 4,9894% · 0% | 7,7396% · 25% |
+| **S2a** (2.000 eval) | **0,0020%** · 96,39% opt | 0,6623% · 65,56% opt | 0,3129% · 58,33% opt | 0,0815% · 55,56% opt | 4,9894% · 0% | 7,7396% · 25% |
+| **S2b** (5.000 eval) | **0,0005%** · 98,33% opt | 0,3049% · 79,44% opt | 0,0539% · 74,72% opt | 0,0054% · 94,44% opt | 4,9894% · 0% | 7,7396% · 25% |
+
+Parameter terpilih Kasus 2 (`PARAM_TBS` di `kode/kasus_tbs.py`):
+- **ACO:** `ACS+LS`, `n_semut=30`, `β=3`, `ρ=0,3`, `q0=0,5`
+- **TS:** `tenure=15`, `variasi=2`
+- **LB:** `population=40`, `max_loop=20`, `elite=2`, `p_neighborhood=0,9`, 4 operator (`swap_two`, `flip`, `interchange`, `slide`)
+
+> Catatan waktu komputasi: eksperimen masing-masing anggota dijalankan pada sesi/perangkat berbeda (misalnya TS Kasus 2 pada Python 3.14.4 dengan 11 proses), sehingga perbandingan efisiensi utama mengacu pada **jumlah evaluasi fungsi objektif**, bukan waktu detik mentah.
 
 ---
 
-## Struktur folder
+## Struktur Folder
 
-```
-UAS SC/
-├── README.md                                    ← file ini (konteks dan status)
-├── PANDUAN_DASHBOARD.md                         ← cara pakai dashboard dan menambahkan TS/LB
-├── docs/screenshots/                            ← screenshot dashboard
-├── Proposal_UAS_Soft_Computing_ACO_TS_Lovebird.docx   ← proposal final
-├── Proposal_UAS_Soft_Computing_Greedy_GA_Modifikasi.docx  ← proposal versi lama (arsip)
-├── Laporan_Hasil_UAS_Bagian_Okky_ACO.docx       ← draf laporan (isi bagianmu di sini)
+```text
+uas-sc-vrptw-aco-ts-lovebird/
+├── README.md                                  ← ringkasan proyek dan hasil (berkas ini)
+├── PANDUAN_DASHBOARD.md                       ← panduan dashboard Kasus 1 & Kasus 2 (CVRP umum)
+├── PANDUAN_KASUS_TBS.md                       ← panduan eksperimen Kasus 2 (TBS)
+├── PANDUAN_KOLABORASI.md                      ← alur Git, PR, dan auto-deploy Vercel
+├── Laporan_Hasil_UAS_Kasus1_VRPTW_Final.docx/.pdf
+├── Laporan_Hasil_UAS_Kasus2_TBS_Final.docx/.pdf
+├── vercel.json
+├── deploy_vercel/                             ← build.mjs & index.html (stlite WebAssembly)
+├── .github/workflows/deploy-dashboard.yml     ← CI cek_deploy.py + auto-deploy Vercel
+├── docs/screenshots/                          ← tangkapan layar dashboard
 └── kode/
-    ├── vrptw_core.py          model, Z, greedy, GA (dari UTS, JANGAN diubah)
-    ├── uas_core.py            skenario, dekode split, Evaluator, hasil_standar, G0, GA0
-    ├── aco.py                 ACO (Okky)
-    ├── templat_algoritma.py   templat untuk ts.py dan lovebird.py
-    ├── tuning_aco.py          contoh penyetelan parameter (paralel)
-    ├── daftar_algoritma.py    daftar algoritma (TS/LB terdaftar otomatis)
-    ├── app_dashboard.py       dashboard Streamlit
-    ├── jalankan_eksperimen.py eksperimen bersama S1/S2a/S2b/S3 × 30 seed
-    ├── uji_s3.py              analisis tambahan ACO di S3
-    ├── analisis_okky.py       tabel dan gambar bagian ACO
-    ├── tuning_umum.py         penyetelan TS/LB dengan protokol yang sama dengan ACO
-    ├── analisis_algoritma.py  tabel dan gambar laporan untuk TS/LB (format sama dengan ACO)
-    ├── cek_deploy.py          pengecekan sebelum push (dijalankan juga oleh GitHub)
-    ├── Data_Paper_Sun2022.xlsx
+    ├── vrptw_core.py                          ← model VRPTW Sun dkk. (2022), G0, GA0
+    ├── uas_core.py                            ← skenario, dekode Split, Evaluator, hasil_standar
+    ├── kasus_tbs.py                           ← 12 instance CVRP TBS, optimum eksak, Saving Matrix, PARAM_TBS
+    ├── aco.py                                 ← ACO (Okky)
+    ├── ts.py & algoritma_alfan_tabu_search.py ← Tabu Search (Alfan)
+    ├── lovebird.py                            ← Lovebird Algorithm (Hafidz)
+    ├── daftar_algoritma.py                    ← registry bersama untuk runner & dashboard
+    ├── app_dashboard.py                       ← dashboard Streamlit utama (toggle Kasus 1 & Kasus 2)
+    ├── dashboard_cvrp.py                      ← modul dashboard Kasus 2 (CVRP umum, benchmark TBS, unggah Excel)
+    ├── cek_deploy.py                          ← pengecekan sintaks, import web, format hasil, & AppTest
+    ├── jalankan_eksperimen.py / jalankan_tbs.py
+    ├── tuning_aco.py / tuning_alfan_tabu_search.py / tuning_umum.py / tuning_tbs.py
+    ├── statistik_kasus1.py / analisis_tbs.py / analisis_tabu_search_alfan_kasus_2.py
+    ├── Data_Paper_Sun2022.xlsx & jalan_osm.json
     ├── requirements.txt
-    └── hasil/                 hasil_<ALG>.xlsx, riwayat_<ALG>.pkl (kurva konvergensi), gambar/
+    ├── hasil/                                 ← hasil Kasus 1 (hasil_*.xlsx, riwayat_*.pkl, statistik, gambar)
+    └── hasil_tbs/                             ← hasil Kasus 2 (optimum.xlsx, hasil_*.xlsx, riwayat_*.pkl, laporan, gambar)
 ```
 
-## Cara menjalankan
+---
 
-Untuk dashboard, lihat [`PANDUAN_DASHBOARD.md`](PANDUAN_DASHBOARD.md).
+## Cara Menjalankan
 
+### 1. Dashboard Lokal (Streamlit)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1
+pip install -r kode/requirements.txt
+cd kode
+streamlit run app_dashboard.py
+```
+
+### 2. Uji Pradeploy & Preview Versi Web (`stlite` / Vercel)
+```bash
+python kode/cek_deploy.py          # validasi sintaks, import web, hasil Kasus 1 & 2, dan AppTest
+node deploy_vercel/build.mjs       # bangun folder public/
+python3 -m http.server 8000 -d public
+```
+
+### 3. Reproduksi Eksperimen
 ```bash
 cd kode
-pip install -r requirements.txt
-python templat_algoritma.py                  # uji cepat templat (S2a, 1 seed)
-python jalankan_eksperimen.py G0 GA0 ACO     # ±1–2 menit (paralel 15 proses)
-python jalankan_eksperimen.py TS LB          # setelah ts.py dan lovebird.py dibuat
-python analisis_okky.py                      # tabel dan gambar ACO
+# Kasus 1 (VRPTW)
+python jalankan_eksperimen.py G0 GA0 ACO TS LB
+python statistik_kasus1.py
+
+# Kasus 2 (CVRP TBS)
+python jalankan_tbs.py OPT SM G0 GA0 ACO TS LB
+python analisis_tbs.py
+python analisis_tabu_search_alfan_kasus_2.py
 ```
 
-`jalankan_eksperimen.py` memakai `multiprocessing.Pool(15)`. Ubah angkanya sesuai jumlah core laptopmu.
+---
 
-## Alur kerja Git
+## Alur Kerja Git & Auto-Deploy
 
-Langkah lengkap ada di [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md). Ringkasnya:
-1. `git pull` sebelum mulai kerja.
-2. Kerjakan di branch sendiri: `git checkout -b alfan-ts` atau `git checkout -b hafidz-lovebird`.
-3. Commit kode dan `kode/hasil/hasil_<ALG>.xlsx`, push, lalu buat Pull Request ke `main`.
-4. **Laporan .docx tidak bisa di-merge otomatis.** Kirim isi bagianmu ke Okky (atau edit bergantian dan beri tahu di grup) supaya tidak bentrok.
-
-## Studi kasus 2: TBS kelapa sawit (Yuliza dkk., 2025)
-
-Uji ulang ACO, TS, dan Lovebird pada 12 instance CVRP (2 blok × 14 TPH × 6 hari) dengan acuan optimum eksak. Pembagian tugas dan cara menjalankan: [PANDUAN_KASUS_TBS.md](PANDUAN_KASUS_TBS.md). Script: `kode/kasus_tbs.py`, `tuning_tbs.py`, `jalankan_tbs.py`, `analisis_tbs.py`; hasil di `kode/hasil_tbs/`.
-
-Bagian Alfan/TS kasus TBS selesai: tuning 600 run memilih tenure 15, variasi 2; eksperimen utama
-1.080 run dan audit rute/riwayat tersedia pada
-[`laporan_tabu_search_alfan_kasus_2.md`](kode/hasil_tbs/laporan_tabu_search_alfan_kasus_2.md).
-Reproduksi dan batas perbandingan runtime dijelaskan di panduan TBS. Laporan Word kelompok telah
-diperbarui untuk hasil TS; bagian Lovebird tetap menunggu penanggung jawabnya.
+1. `git pull origin main` sebelum mulai bekerja.
+2. Buat branch sendiri (mis. `alfan-dashboard-cvrp`), pastikan `python kode/cek_deploy.py` berakhir dengan **`SEMUA AMAN. Boleh push.`**
+3. Push ke branch dan buat Pull Request ke `main`. Setelah cek GitHub Actions hijau ✅ dan PR di-merge, dashboard otomatis ter-deploy ke **`https://uas-sc-vrptw-dashboard.vercel.app`**.
