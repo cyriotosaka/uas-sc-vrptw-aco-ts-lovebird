@@ -1,6 +1,8 @@
 # Panduan Dashboard UAS (ACO · Tabu Search · Lovebird)
 
-Dashboard ini adalah versi UAS dari dashboard UTS (`app_dashboard.py` di repo `vrptw-ga`). Isinya sudah memakai kerangka eksperimen UAS: skenario S1/S2a/S2b/S3, anggaran evaluasi, dan perbandingan ACO, TS, LB, GA0, serta G0.
+Dashboard ini adalah versi UAS dari dashboard UTS (`app_dashboard.py` di repo `vrptw-ga`). Sekarang mencakup **dua studi kasus** lewat pemilih **Studi kasus** di bagian atas sidebar:
+- **Kasus 1 · VRPTW (R-FAPDC, Sun dkk., 2022)**: 13 pelanggan, skenario S1/S2a/S2b/S3, perbandingan ACO, TS, LB, GA0, dan G0.
+- **Kasus 2 · CVRP Umum (TBS, Yuliza dkk., 2025)**: model CVRP berkapasitas umum (minimasi total jarak tanpa jendela waktu). Benchmark bawaan 12 instance TBS (kapasitas 10 ton, S1/S2a/S2b, acuan optimum eksak & Saving Matrix), serta mendukung **unggah Excel CVRP kustom** di mode *Simulasi langsung* (kode di `kode/dashboard_cvrp.py`).
 
 ## 1. Menjalankan
 
@@ -37,10 +39,14 @@ Mode ini membaca semua `kode/hasil/hasil_*.xlsx` dan `riwayat_*.pkl`, jadi angka
 ![Peta rute jalan asli](docs/screenshots/08_peta_jalan_asli.png)
 
 ### Simulasi langsung (demo)
-- Mode ini menjalankan algoritma secara langsung dengan kerangka UAS: pilih skenario, algoritma, jumlah ulangan, dan seed awal.
-- Parameter ACO bisa diubah dari panel "Parameter ACO", misalnya untuk menunjukkan efek q0 di S3.
-- Data bisa diganti dengan mengunggah Excel berformat `Data_Paper_Sun2022.xlsx`.
-- Hasilnya hanya untuk demo. **Angka laporan tetap dari mode "Hasil eksperimen"** (30 ulangan, dijalankan di satu laptop).
+- Mode ini menjalankan algoritma secara langsung dengan kerangka UAS: pilih studi kasus, skenario (dan instance pada Kasus 2), algoritma, jumlah ulangan, dan seed awal.
+- Parameter **ACO**, **Tabu Search (Alfan)**, dan **Lovebird (Hafidz)** bisa diubah langsung dari panel expander di sidebar (default otomatis mengikuti `PARAM_TERPILIH` pada Kasus 1 atau `PARAM_TBS` pada Kasus 2).
+- Pada Kasus 1, data bisa diganti dengan mengunggah Excel berformat `Data_Paper_Sun2022.xlsx`. Pada Kasus 2, data bisa diganti dengan mengunggah Excel **CVRP umum** (sheet `Parameter`, `Titik`/`Pelanggan`, `Jarak`) lewat tombol unggah & template Excel CVRP di sidebar.
+- Hasilnya hanya untuk demo. **Angka laporan tetap dari mode "Hasil eksperimen"** (30 ulangan per instance/skenario).
+
+### Khusus Studi Kasus 2 (TBS)
+- Mode **Hasil eksperimen** membaca `kode/hasil_tbs/optimum.xlsx`, `hasil_*.xlsx`, dan `riwayat_*.pkl` dengan 6 tab: **Ringkasan**, **Matriks 12 instance** (heatmap), **Sebaran & konvergensi**, **Rute & muatan truk** (skema graf 2D Classical MDS + batang utilisasi truk 10 ton + tabel rute berlabel `F-P6-P5-P4-P1-F`), **Antar-skenario & paper** (termasuk total jarak mingguan vs Yuliza dkk., 2025), dan **Unduh data**.
+- S3 tidak ditampilkan karena model CVRP TBS tidak memiliki jendela waktu.
 
 ![Simulasi langsung](docs/screenshots/06_jalankan_perbandingan.png)
 
@@ -88,8 +94,8 @@ Sidebar "Status algoritma" menunjukkan apa yang masih kurang: ⏳ file belum dib
 
 **Alur deploy:** otomatis lewat GitHub Actions (`.github/workflows/deploy-dashboard.yml`) setiap ada push/merge ke `main`, setelah `kode/cek_deploy.py` lolos. Detailnya ada di [`PANDUAN_KOLABORASI.md`](PANDUAN_KOLABORASI.md).
 
-- `deploy_vercel/build.mjs` menyalin **semua** `kode/*.py`, `Data_Paper_Sun2022.xlsx`, `jalan_osm.json`, dan `kode/hasil/hasil_*.xlsx` + `riwayat_*.pkl` ke `public/`.
-- Akibatnya, `ts.py`, `lovebird.py`, dan hasilnya otomatis ikut ke website. Konfigurasi deploy tidak perlu diubah.
+- `deploy_vercel/build.mjs` menyalin **semua** `kode/*.py` (termasuk `dashboard_cvrp.py`), `Data_Paper_Sun2022.xlsx`, `jalan_osm.json`, `kode/hasil/hasil_*.xlsx` + `riwayat_*.pkl`, dan `kode/hasil_tbs/optimum.xlsx` + `hasil_*.xlsx` + `riwayat_*.pkl` ke `public/`.
+- Akibatnya, `ts.py`, `lovebird.py`, serta hasil Kasus 1 dan Kasus 2 otomatis ikut ke website. Konfigurasi deploy tidak perlu diubah.
 
 **Uji build sebelum push (opsional):**
 

@@ -12,12 +12,15 @@ import io
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+import dashboard_cvrp as dcvrp
+import kasus_tbs as kt
 import uas_core as uc
 import vrptw_core as vc
 from daftar_algoritma import ALGORITMA, BELUM_ADA, NAMA, PARAM_ACO, PJ, UTAMA
@@ -25,6 +28,7 @@ from daftar_algoritma import ALGORITMA, BELUM_ADA, NAMA, PARAM_ACO, PJ, UTAMA
 DIR = Path(__file__).parent
 CONTOH = DIR / "Data_Paper_Sun2022.xlsx"
 HASIL = DIR / "hasil"
+HASIL_TBS = DIR / "hasil_tbs"
 DI_BROWSER = sys.platform == "emscripten"
 
 # Palet antarmuka (colorhunt 131b2b-2f4a63-5b91a3-cfeae0)
@@ -32,8 +36,8 @@ NAVY, SLATE, TEAL, MINT = "#131B2B", "#2F4A63", "#5B91A3", "#CFEAE0"
 GARIS, LATAR = "#DCE8E3", "#F5FAF8"
 # Warna data: turunan palet yang sudah lolos uji beda warna (termasuk buta warna). Warna mengikuti algoritma, bukan peringkat.
 WARNA = {"ACO": "#1A8DB3", "TS": "#D9653B", "LB": "#5864B5", "GA0": "#B98A10", "G0": "#7B8794",
-         "ACO-ACS": "#3F9D6A", "ACO-AS": "#A35C9C"}
-WARNA_RUTE = ["#5864B5", "#D9653B", "#1A8DB3", "#B98A10", "#3F9D6A", "#A35C9C", "#7A8A2E"]
+         "SM": "#2D7A5E", "ACO-ACS": "#3F9D6A", "ACO-AS": "#A35C9C"}
+WARNA_RUTE = ["#5864B5", "#D9653B", "#1A8DB3", "#B98A10", "#3F9D6A", "#A35C9C", "#7A8A2E", "#2F4A63", "#C2414B", "#5B91A3"]
 SK_LABEL = {"S1": "S1 · Kasus utama (40.200 evaluasi)", "S2a": "S2a · Anggaran 2.000 evaluasi",
             "S2b": "S2b · Anggaran 5.000 evaluasi", "S3": "S3 · Jendela waktu tegas (penalti 1.000)"}
 SK_PENDEK = {"S1": "S1  Kasus utama", "S2a": "S2a  2.000 evaluasi", "S2b": "S2b  5.000 evaluasi", "S3": "S3  Jendela tegas"}
@@ -46,7 +50,7 @@ TATA = dict(template="simple_white", font=dict(family=FONT, size=13, color=NAVY)
             xaxis=dict(linecolor=GARIS, tickcolor=GARIS, gridcolor="#EEF4F1"),
             yaxis=dict(linecolor=GARIS, tickcolor=GARIS, gridcolor="#EEF4F1", showgrid=True))
 
-st.set_page_config(page_title="Rute Distribusi R-FAPDC · UAS Soft Computing", layout="wide")
+st.set_page_config(page_title="Dashboard Rute Distribusi · UAS Soft Computing", layout="wide")
 _v = tuple(int(x) for x in st.__version__.split(".")[:2])
 W = dict(width="stretch") if _v >= (1, 46) else dict(use_container_width=True)   # kompatibel stlite versi lama
 
@@ -431,29 +435,62 @@ def plot_konvergensi(series, bks, judul, sumbu="Jumlah evaluasi fungsi objektif 
 
 
 # =============================================================================
-chips = "".join(f'<span class="chip"><span class="dot" style="background:{WARNA[k]}"></span>{NAMA[k].split(" (")[0]} · {PJ[k]}</span>'
-                for k in ["ACO", "TS", "LB"])
-html(f"""<div class="hero"><div>
-  <div class="eyebrow">UAS Soft Computing · VRPTW</div>
-  <h1>Rute Distribusi Produk Pertanian Segar</h1>
-  <p>Perbandingan Ant Colony Optimization, Tabu Search, dan Lovebird untuk kasus R-FAPDC di Jinzhou, Dalian
-     (Sun dkk., 2022): 1 depot dan 13 titik distribusi, dengan Greedy dan GA dari UTS sebagai pembanding.</p>
-  </div><div class="tim">{chips}</div></div>""")
-
 with st.sidebar:
+    html('<div class="sb-judul">Studi kasus</div>')
+    kasus = st.radio(
+        "Studi kasus",
+        ["Kasus 1 · VRPTW (R-FAPDC)", "Kasus 2 · CVRP Umum (TBS)"],
+        label_visibility="collapsed",
+        captions=["Sun dkk. (2022) · 13 pelanggan", "CVRP kapasitas · data TBS & unggah Excel"],
+        key="pilihan_kasus",
+    )
     html('<div class="sb-judul">Tampilan</div>')
-    mode = st.radio("Tampilan", ["Hasil eksperimen", "Simulasi langsung"], label_visibility="collapsed",
-                    captions=["30 ulangan, angka sama dengan laporan", "Jalankan algoritma sekarang"])
+    mode = st.radio(
+        "Tampilan",
+        ["Hasil eksperimen", "Simulasi langsung"],
+        label_visibility="collapsed",
+        captions=["30 ulangan, angka sama dengan laporan", "Jalankan algoritma sekarang"],
+        key="pilihan_mode",
+    )
     html('<div class="sb-judul">Status algoritma</div>')
     baris = []
+    cek_folder = HASIL if kasus.startswith("Kasus 1") else HASIL_TBS
     for a in ["ACO", "TS", "LB"]:
         if a in ALGORITMA:
-            ket = "siap" if (HASIL / f"hasil_{a}.xlsx").exists() else "belum diuji"
+            ada_hasil = (cek_folder / f"hasil_{a}.xlsx").exists()
+            if kasus.startswith("Kasus 2") and ada_hasil:
+                ket = "siap · tuning TBS" if a in kt.PARAM_TBS else "siap · param K1"
+            else:
+                ket = "siap" if ada_hasil else "belum diuji"
         else:
             ket = "belum dibuat"
         baris.append(f'<div class="sb-alg"><span class="dot" style="background:{WARNA[a]}"></span>'
                      f'{PENDEK[a]} <span style="opacity:.6">· {PJ[a]}</span><span class="ket">{ket}</span></div>')
     html("".join(baris))
+
+chips = "".join(f'<span class="chip"><span class="dot" style="background:{WARNA[k]}"></span>{NAMA[k].split(" (")[0]} · {PJ[k]}</span>'
+                for k in ["ACO", "TS", "LB"])
+if kasus.startswith("Kasus 1"):
+    html(f"""<div class="hero"><div>
+      <div class="eyebrow">UAS Soft Computing · Studi Kasus 1 · VRPTW</div>
+      <h1>Rute Distribusi Produk Pertanian Segar</h1>
+      <p>Perbandingan Ant Colony Optimization, Tabu Search, dan Lovebird untuk kasus R-FAPDC di Jinzhou, Dalian
+         (Sun dkk., 2022): 1 depot dan 13 titik distribusi, dengan Greedy dan GA dari UTS sebagai pembanding.</p>
+      </div><div class="tim">{chips}</div></div>""")
+else:
+    html(f"""<div class="hero"><div>
+      <div class="eyebrow">UAS Soft Computing · Studi Kasus 2 · CVRP Umum</div>
+      <h1>Optimasi Rute Kendaraan Berkapasitas (CVRP)</h1>
+      <p>Perbandingan Ant Colony Optimization, Tabu Search, dan Lovebird untuk CVRP (kendala kapasitas, minimasi total jarak).
+         Benchmark bawaan: 12 instance TBS Yuliza dkk. (2025), serta mendukung unggah Excel CVRP kustom di mode Simulasi langsung.</p>
+      </div><div class="tim">{chips}</div></div>""")
+    ui = SimpleNamespace(
+        gaya=gaya, html=html, kartu=kartu, bagian=bagian, catatan=catatan, angka=angka,
+        W=W, NAVY=NAVY, SLATE=SLATE, TEAL=TEAL, MINT=MINT, GARIS=GARIS,
+        WARNA=WARNA, WARNA_RUTE=WARNA_RUTE, DIR=DIR, DI_BROWSER=DI_BROWSER,
+    )
+    dcvrp.tampil_cvrp(mode, ui)
+    st.stop()
 
 # =============================================================================
 # MODE 1: hasil eksperimen
@@ -587,6 +624,22 @@ with st.sidebar:
         p_aco["q0"] = st.slider("q0 (peluang eksploitasi, ACS)", 0.0, 1.0, 0.9, 0.05)
         if p_aco["varian"] == "AS":
             p_aco.pop("q0")
+    p_ts = None
+    if "TS" in ALGORITMA:
+        p_ts_def = dict(ALGORITMA["TS"][1] or {"tenure": 10, "variasi": 2})
+        with st.expander("Parameter Tabu Search (Alfan)"):
+            p_ts = dict(
+                tenure=int(st.slider("Tabu tenure", 3, 25, int(p_ts_def.get("tenure", 10)), 1)),
+                variasi=int(st.slider("Variasi tenure (±)", 0, 5, int(p_ts_def.get("variasi", 2)), 1)),
+            )
+    p_lb = None
+    if "LB" in ALGORITMA:
+        p_lb_def = dict(ALGORITMA["LB"][1] or {})
+        with st.expander("Parameter Lovebird (Hafidz)"):
+            p_lb = dict(p_lb_def)
+            p_lb["population"] = int(st.slider("Ukuran populasi", 10, 80, int(p_lb_def.get("population", 50)), 5))
+            p_lb["max_loop"] = int(st.slider("Max loop lokal", 0, 40, int(p_lb_def.get("max_loop", 10)), 2))
+            p_lb["elite"] = int(st.slider("Jumlah elit", 1, 5, int(p_lb_def.get("elite", 2)), 1))
     if DI_BROWSER:
         st.caption("Versi web menjalankan Python di browser, jadi lebih lambat. Mulai dari 1–2 ulangan atau skenario S2.")
     jalan = st.button("Jalankan optimasi", type="primary", disabled=not algs, **W)
@@ -607,7 +660,8 @@ if jalan:
     for i, (a, s) in enumerate(tugas):
         bar.progress(i / len(tugas), text=f"{NAMA[a]}, seed {s if s is not None else '-'} ({i + 1}/{len(tugas)})")
         fungsi, params, _ = ALGORITMA[a]
-        r = fungsi(data, skn, s, p_aco if a == "ACO" else params)
+        par_pakai = {"ACO": p_aco, "TS": p_ts, "LB": p_lb}.get(a) or params
+        r = fungsi(data, skn, s, par_pakai)
         r["algoritma"] = a
         hasil.append(r)
     bar.empty()
